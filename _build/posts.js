@@ -3,6 +3,7 @@ const fs = require("fs"), path = require("path");
 
 const mcp = {
   slug: "mcp-model-context-protocol",
+  g: 5,
   date: "2026-12-03",
   tag: { pt: "IA", en: "AI", es: "IA", zh: "AI" },
   title: {
@@ -132,6 +133,7 @@ const mcp = {
 
 const sas = {
   slug: "service-as-software",
+  g: 2,
   date: "2026-12-03",
   tag: { pt: "Negócios e IA", en: "Business and AI", es: "Negocios e IA", zh: "商业与 AI" },
   title: {

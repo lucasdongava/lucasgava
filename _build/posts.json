@@ -1,6 +1,7 @@
 [
   {
     "slug": "mcp-model-context-protocol",
+    "g": 5,
     "date": "2026-12-03",
     "tag": {
       "pt": "IA",
@@ -75,6 +76,7 @@
   },
   {
     "slug": "service-as-software",
+    "g": 2,
     "date": "2026-12-03",
     "tag": {
       "pt": "Negócios e IA",

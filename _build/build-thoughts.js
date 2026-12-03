@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "1"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "2"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -25,7 +25,10 @@ const UI = {
   copy: { pt: "Copiar link", en: "Copy link", es: "Copiar enlace", zh: "复制链接" },
   copied: { pt: "Link copiado", en: "Link copied", es: "Enlace copiado", zh: "已复制" },
   newer: { pt: "Mais recente", en: "Newer", es: "Más reciente", zh: "较新" },
-  older: { pt: "Mais antigo", en: "Older", es: "Más antiguo", zh: "较旧" }
+  older: { pt: "Mais antigo", en: "Older", es: "Más antiguo", zh: "较旧" },
+  more: { pt: "Ler mais", en: "Read more", es: "Leer más", zh: "阅读更多" },
+  next: { pt: "Próximo", en: "Next", es: "Siguiente", zh: "下一篇" },
+  back2: { pt: "Voltar", en: "Back", es: "Volver", zh: "返回" }
 };
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -49,7 +52,7 @@ const HEAD_COMMON = `<meta charset="UTF-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
-  <link rel="stylesheet" href="/style.css?v=17">
+  <link rel="stylesheet" href="/style.css?v=18">
   <link rel="stylesheet" href="/thoughts.css?v=${V}">
   <link rel="icon" href="/icon.png" type="image/x-icon">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";var g=localStorage.getItem("lang");if(g){document.documentElement.dataset.lang=g;document.documentElement.lang={pt:"pt-BR",en:"en",es:"es",zh:"zh-CN"}[g]||"pt-BR"}}catch(e){}</script>`;
@@ -78,13 +81,16 @@ const SCRIPT = `<script>
     });
   </script>
   <script src="/lang-select.js?v=2"></script>
-  <script src="/theme.js?v=2" defer></script>
+  <script src="/theme.js?v=3" defer></script>
   <script src="/stack-hover.js?v=1" defer></script>`;
 
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x[0], item: x[1] })) });
 const ld = o => `<script type="application/ld+json">\n  ${JSON.stringify(o)}\n  </script>`;
 
 const stackRow = (p, href) => `<li class="stack-item"><a class="stack-row" href="${href}">${multi("span", "stack-meta", l => esc(fmt(p.date, l)) + " · " + esc(p.tag[l]))}${multi("span", "stack-title", l => esc(p.title[l]))}${multi("span", "stack-desc", l => esc(p.excerpt[l]))}</a></li>`;
+
+const gi = (p, i) => (p.g != null ? p.g : i) % 7;
+const card = (p, i) => `<a class="bcard" href="/thoughts/${p.slug}"><div class="thumb grad g${gi(p, i)}" aria-hidden="true"></div><div class="txt"><div class="meta">${multi("span", "", l => esc(fmt(p.date, l)) + " &middot; " + esc(p.tag[l]))}</div><div><h2>${multi("span", "", l => esc(p.title[l]))}</h2><p>${multi("span", "", l => esc(p.excerpt[l]))}</p></div></div></a>`;
 
 /* ---------- listagem ---------- */
 function listing() {
@@ -113,20 +119,16 @@ function listing() {
 </head>
 
 <body>
-  <main>
+  <main class="t-main">
     <div class="layout">
-      <div class="intro">
-        <div class="t-top"><a href="/">${multi("span", "", l => "&larr; " + esc(UI.home[l]))}</a></div>
-        <div class="t-head">
-          <h1 class="t-title">${multi("span", "", l => esc(UI.title[l]))}</h1>
-          <p class="t-lede">${multi("span", "", l => esc(UI.lede[l]))}</p>
-        </div>
-      </div>
-      <section class="section" aria-label="Posts">
-        <div class="stack">
-          <ul class="stack-list">
-            ${posts.map(p => stackRow(p, "/thoughts/" + p.slug)).join("\n            ")}
-          </ul>
+      <div class="t-nav"><a href="/">${multi("span", "", l => "&larr; " + esc(UI.home[l]))}</a></div>
+      <header class="t-hero">
+        <h1>${multi("span", "", l => esc(UI.title[l]))}</h1>
+        <p>${multi("span", "", l => esc(UI.lede[l]))}</p>
+      </header>
+      <section aria-label="Posts">
+        <div class="blog-grid">
+          ${posts.map((p, i) => card(p, i)).join("\n          ")}
         </div>
       </section>
     </div>
@@ -176,18 +178,19 @@ function postPage(p, i) {
 </head>
 
 <body>
-  <main>
-    <article class="layout">
-      <div class="intro">
-        <div class="t-top"><a href="/thoughts/">${multi("span", "", l => "&larr; " + esc(UI.back[l]))}</a><button type="button" class="t-copy" id="copy-link" ${copyAttrs}>${multi("span", "", l => esc(UI.copy[l]))}</button></div>
-        <header class="t-head">
-          <h1 class="t-title">${multi("span", "", l => esc(p.title[l]))}</h1>
-          <p class="t-meta">${multi("time", "", l => esc(fmt(p.date, l))).replace(/<time /g, `<time datetime="${p.date}" `)} · ${multi("span", "", l => esc(p.tag[l]))}</p>
-        </header>
+  <main class="t-main">
+    <article class="layout t-wrap">
+      <div class="post-col">
+        <div class="t-nav"><a href="/thoughts/">${multi("span", "", l => "&larr; " + esc(UI.back[l]))}</a>${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.next[l]) + " &rarr;")}</a>` : (older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]) + " &rarr;")}</a>` : "")}</div>
+        <h1 class="post-title">${multi("span", "", l => esc(p.title[l]))}</h1>
       </div>
-      ${LANGS.map(l => `<div class="prose" data-l="${l}" lang="${HTMLLANG(l)}">${p.body[l]}${p.take && l ? `<h3>${esc(UI.take[l])}</h3><blockquote>${p.take[l]}</blockquote>` : ""}</div>`).join("\n      ")}
-      ${sources}
-      ${pager}
+      <div class="post-cover"><div class="img grad g${gi(p, i)}" role="img" aria-label="${esc(p.title.pt)}"></div></div>
+      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${p.body[l]}${p.take ? `<blockquote class="grad-q" style="--qbg:var(--q${gi(p, i)})"><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
+      <div class="post-col">
+        ${sources}
+        <div class="byline"><span class="who">Lucas Gava</span><time class="when" datetime="${p.date}">${multi("span", "", l => esc(fmt(p.date, l)))} &middot; ${multi("span", "", l => esc(p.tag[l]))}</time><button type="button" class="t-copy" id="copy-link" ${copyAttrs}>${multi("span", "", l => esc(UI.copy[l]))}</button></div>
+        ${pager}
+      </div>
     </article>
   </main>
 
@@ -232,7 +235,7 @@ ${[u(SITE + "/", last, "1.0"), u(SITE + "/thoughts/", last, "0.8"), ...posts.map
 `;
 }
 function homeSection() {
-  const latest = posts.slice(0, 5);
+  const latest = posts.slice(0, 3);
   return `<!-- thoughts:start -->
       <section id="thoughts" class="section" aria-labelledby="thoughts-heading">
         <div class="section-head">
@@ -243,6 +246,7 @@ function homeSection() {
             ${latest.map(p => stackRow(p, "thoughts/" + p.slug)).join("\n            ")}
           </ul>
         </div>
+        <a class="more-btn" href="thoughts/">${multi("span", "", l => esc(UI.more[l]))} &rarr;</a>
       </section>
       <!-- thoughts:end -->`;
 }
