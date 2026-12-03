@@ -35,7 +35,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="thoughts.css?v=1">
   <link rel="icon" href="icon.png" type="image/x-icon">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -98,6 +99,20 @@
           </ul>
         </div>
       </section>
+
+      <!-- thoughts:start -->
+      <section id="thoughts" class="section" aria-labelledby="thoughts-heading">
+        <div class="section-head">
+          <h2 id="thoughts-heading" class="section-title" data-i18n="thoughts_title">Pensamentos</h2>
+        </div>
+        <div class="stack">
+          <ul class="stack-list">
+            <li class="stack-item"><a class="stack-row" href="thoughts/mcp-model-context-protocol"><span class="stack-meta" data-l="pt">3 de dezembro de 2026 · IA</span><span class="stack-meta" data-l="en">December 3, 2026 · AI</span><span class="stack-meta" data-l="es">3 de diciembre de 2026 · IA</span><span class="stack-meta" data-l="zh">2026年12月3日 · AI</span><span class="stack-title" data-l="pt">MCP: o “USB-C” que liga a IA ao resto do mundo digital</span><span class="stack-title" data-l="en">MCP: the “USB-C” that connects AI to the rest of the digital world</span><span class="stack-title" data-l="es">MCP: el “USB-C” que conecta la IA con el resto del mundo digital</span><span class="stack-title" data-l="zh">MCP：连接 AI 与数字世界的“USB-C”</span><span class="stack-desc" data-l="pt">O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.</span><span class="stack-desc" data-l="en">What the Model Context Protocol is, how it works inside, who steers it today, and what academic research has already found about its risks.</span><span class="stack-desc" data-l="es">Qué es el Model Context Protocol, cómo funciona por dentro, quién lo gobierna hoy y qué ha descubierto ya la investigación académica sobre sus riesgos.</span><span class="stack-desc" data-l="zh">什么是 Model Context Protocol，它如何运作，如今由谁主导，以及学术研究已经发现了哪些风险。</span></a></li>
+            <li class="stack-item"><a class="stack-row" href="thoughts/service-as-software"><span class="stack-meta" data-l="pt">3 de dezembro de 2026 · Negócios e IA</span><span class="stack-meta" data-l="en">December 3, 2026 · Business and AI</span><span class="stack-meta" data-l="es">3 de diciembre de 2026 · Negocios e IA</span><span class="stack-meta" data-l="zh">2026年12月3日 · 商业与 AI</span><span class="stack-title" data-l="pt">Service as Software: deixar de comprar a ferramenta e passar a comprar o resultado</span><span class="stack-title" data-l="en">Service as Software: from buying the tool to buying the result</span><span class="stack-title" data-l="es">Service as Software: dejar de comprar la herramienta y empezar a comprar el resultado</span><span class="stack-title" data-l="zh">Service as Software：从购买工具到购买结果</span><span class="stack-desc" data-l="pt">A tese de que agentes de IA vão transformar software em serviço, o que os dados e os estudos acadêmicos confirmam e o que ainda é aposta.</span><span class="stack-desc" data-l="en">The thesis that AI agents will turn software into service, what data and academic studies confirm, and what is still a bet.</span><span class="stack-desc" data-l="es">La tesis de que los agentes de IA convertirán el software en servicio, qué confirman los datos y los estudios académicos y qué sigue siendo una apuesta.</span><span class="stack-desc" data-l="zh">AI 智能体将把软件变成服务的观点：数据与学术研究证实了什么，哪些仍只是押注。</span></a></li>
+          </ul>
+        </div>
+      </section>
+      <!-- thoughts:end -->
     </div>
   </main>
 
@@ -113,6 +128,7 @@
   <script>
     const translations = {
       pt: {
+        thoughts_title: "Pensamentos",
         about_p1: "nascido em 2003, Lucas Gava é um desenvolvedor front-end brasileiro dedicado a criar produtos e soluções digitais eficientes.",
         about_p2: "possui experiência no desenvolvimento de projetos escaláveis, de alta conversão e alta retenção em colaboração com equipes criativas.",
         work_pre: "atualmente trabalho na",
@@ -134,6 +150,7 @@
         d_pontofinal: "Revisão de TCC com IA: um script que devolve um PDF anotado com correções."
       },
       en: {
+        thoughts_title: "Thoughts",
         about_p1: "born in 2003, Lucas Gava is a brazilian front-end developer dedicated to creating efficient digital products and solutions.",
         about_p2: "has experience developing high-conversion, high-retention, and scalable projects in collaboration with creative teams.",
         work_pre: "I currently work at",
@@ -155,6 +172,7 @@
         d_pontofinal: "AI thesis review: a script that returns an annotated PDF with corrections."
       },
       es: {
+        thoughts_title: "Pensamientos",
         about_p1: "nacido en 2003, Lucas Gava es un desarrollador front-end brasileño dedicado a crear productos y soluciones digitales eficientes.",
         about_p2: "tiene experiencia desarrollando proyectos escalables, de alta conversión y alta retención junto a equipos creativos.",
         work_pre: "actualmente trabajo en",
@@ -176,6 +194,7 @@
         d_pontofinal: "Revisión de TCC con IA: un script que devuelve un PDF anotado con correcciones."
       },
       zh: {
+        thoughts_title: "想法",
         about_p1: "出生于2003年，Lucas Gava 是一名巴西前端开发者，致力于创造高效的数字产品和解决方案。",
         about_p2: "他拥有开发高转化率、高留存率、可扩展项目的经验，并与创意团队合作完成这些项目。",
         work_pre: "我目前在",
@@ -204,6 +223,7 @@
       const t = translations[lang] || translations.pt;
       elements.forEach(el => { el.textContent = t[el.getAttribute("data-i18n")]; });
       document.documentElement.lang = htmlLang[lang] || "pt-BR";
+      document.documentElement.dataset.lang = lang;
     }
     let savedLang = "pt";
     try { savedLang = localStorage.getItem("lang") || "pt"; } catch (e) {}

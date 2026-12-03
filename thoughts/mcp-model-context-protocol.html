@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <title>MCP: o “USB-C” que liga a IA ao resto do mundo digital - Lucas Gava</title>
+  <meta name="description" content="O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lucasgava.com/thoughts/mcp-model-context-protocol">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MCP: o “USB-C” que liga a IA ao resto do mundo digital - Lucas Gava">
+  <meta property="og:description" content="O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.">
+  <meta property="og:url" content="https://lucasgava.com/thoughts/mcp-model-context-protocol">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:author" content="Lucas Gava">
+  <meta property="article:tag" content="IA">
+  <meta name="twitter:title" content="MCP: o “USB-C” que liga a IA ao resto do mundo digital - Lucas Gava">
+  <meta name="twitter:description" content="O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Lucas Gava">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="Lucas Gava">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://lucasgava.com/og-v3.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lucasgava.com/og-v3.png">
+  <link rel="alternate" type="application/rss+xml" title="Lucas Gava - Pensamentos" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=17">
+  <link rel="stylesheet" href="/thoughts.css?v=1">
+  <link rel="icon" href="/icon.png" type="image/x-icon">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";var g=localStorage.getItem("lang");if(g){document.documentElement.dataset.lang=g;document.documentElement.lang={pt:"pt-BR",en:"en",es:"es",zh:"zh-CN"}[g]||"pt-BR"}}catch(e){}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://lucasgava.com/thoughts/mcp-model-context-protocol#post","mainEntityOfPage":"https://lucasgava.com/thoughts/mcp-model-context-protocol","headline":"MCP: o “USB-C” que liga a IA ao resto do mundo digital","description":"O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.","inLanguage":"pt-BR","datePublished":"2026-12-03","dateModified":"2026-12-03","image":"https://lucasgava.com/og-v3.png","author":{"@id":"https://lucasgava.com/#person"},"publisher":{"@id":"https://lucasgava.com/#person"},"keywords":"IA","articleBody":"Um modelo de IA sozinho só conversa. Para ele ler seu e-mail, consultar um banco de dados ou abrir um chamado, alguém precisa ligá-lo a esses sistemas. Durante anos, cada ligação era uma gambiarra feita sob medida. O MCP (Model Context Protocol) é a tentativa de acabar com isso: um padrão aberto para que qualquer aplicativo de IA fale com qualquer ferramenta, do mesmo jeito. O problema que ele resolve Com 5 apps de IA e 20 ferramentas, sem padrão você precisaria de até 100 integrações diferentes. Com um padrão em comum, são 25 peças: 5 de um lado, 20 do outro. É a mesma lógica da porta USB-C: um formato só, e tudo encaixa. Foi esse o argumento da Anthropic ao lançar o MCP em 25 de novembro de 2024, criado por David Soria Parra e Justin Spahr-Summers. Como funciona por dentro A especificação oficial usa mensagens JSON-RPC 2.0 e se inspira no Language Server Protocol, o padrão que fez editores de código entenderem qualquer linguagem. Há três papéis: Host: o aplicativo de IA que o usuário abre (um chat, um editor de código). Ele cria os clientes e decide o que é permitido. Cliente: um conector dentro do host, sempre ligado a um único servidor. Servidor: o serviço que oferece capacidades, local no seu computador ou remoto na internet. O servidor pode oferecer três coisas, cada uma com um “dono” diferente: ferramentas (ações que o modelo decide executar, como “criar tarefa”), recursos (dados e contexto que o aplicativo escolhe mostrar) e prompts (roteiros prontos que o usuário aciona). A comunicação roda por stdio (local) ou por HTTP com streaming (remoto). Em conexões HTTP, a autorização segue OAuth 2.1. Quem manda nele hoje Em 9 de dezembro de 2025, a Anthropic doou o MCP à Agentic AI Foundation, um fundo da Linux Foundation cofundado por Anthropic, Block e OpenAI, com apoio de Google, Microsoft e AWS. Na prática, deixou de ser “o protocolo de uma empresa” e virou infraestrutura compartilhada. A versão mais recente da especificação (28/07/2026) tornou o protocolo sem estado, o que facilita escalar servidores, oficializou as extensões (como Tasks, para operações longas, e MCP Apps, para interfaces dentro da conversa) e marcou Sampling, Roots e Logging como descontinuados, com remoção possível só a partir de 28/07/2027. Adoção: o que é fato e o que é número de blog A Anthropic informou, em dezembro de 2025, mais de 10 mil servidores ativos e mais de 97 milhões de downloads mensais dos SDKs. Esses números são da própria criadora e não foram auditados por terceiros. Já a pesquisa independente é menos animadora sobre qualidade: um estudo de medição com 8.401 projetos em seis marketplaces concluiu que mais da metade era de baixo valor ou abandonada. O que a ciência já encontrou sobre segurança A própria especificação admite que ferramentas “representam execução arbitrária de código” e que o protocolo, sozinho, não consegue impor segurança. Os estudos acadêmicos confirmam o alerta: Uma análise de 1.899 servidores de código aberto (arXiv 2506.13538) identificou vulnerabilidades clássicas e categorias novas, ligadas à manutenção frágil e ao fluxo de controle não determinístico dos modelos. Um estudo com 67.057 servidores em seis registros públicos (arXiv 2510.16558) mostrou que a checagem de quem publica é fraca, o que abre espaço para servidores falsos ou sequestrados. O envenenamento de ferramentas , em que instruções maliciosas se escondem na descrição de uma ferramenta e o modelo as obedece, foi apontado como a fraqueza mais comum nos clientes testados (arXiv 2603.22489, sete clientes). Traduzindo: instalar um servidor MCP é como instalar uma dependência ou uma extensão de navegador. Vale a mesma desconfiança.","isPartOf":{"@id":"https://lucasgava.com/thoughts/#blog"},"workTranslation":[{"@type":"BlogPosting","inLanguage":"en","headline":"MCP: the “USB-C” that connects AI to the rest of the digital world"},{"@type":"BlogPosting","inLanguage":"es","headline":"MCP: el “USB-C” que conecta la IA con el resto del mundo digital"},{"@type":"BlogPosting","inLanguage":"zh-CN","headline":"MCP：连接 AI 与数字世界的“USB-C”"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lucas Gava","item":"https://lucasgava.com/"},{"@type":"ListItem","position":2,"name":"Pensamentos","item":"https://lucasgava.com/thoughts/"},{"@type":"ListItem","position":3,"name":"MCP: o “USB-C” que liga a IA ao resto do mundo digital","item":"https://lucasgava.com/thoughts/mcp-model-context-protocol"}]}]}
+  </script>
+</head>
+
+<body>
+  <main>
+    <article class="layout">
+      <div class="intro">
+        <div class="t-top"><a href="/thoughts/"><span data-l="pt">&larr; Pensamentos</span><span data-l="en">&larr; Thoughts</span><span data-l="es">&larr; Pensamientos</span><span data-l="zh">&larr; 想法</span></a><button type="button" class="t-copy" id="copy-link" data-ok-pt="Link copiado" data-ok-en="Link copied" data-ok-es="Enlace copiado" data-ok-zh="已复制"><span data-l="pt">Copiar link</span><span data-l="en">Copy link</span><span data-l="es">Copiar enlace</span><span data-l="zh">复制链接</span></button></div>
+        <header class="t-head">
+          <h1 class="t-title"><span data-l="pt">MCP: o “USB-C” que liga a IA ao resto do mundo digital</span><span data-l="en">MCP: the “USB-C” that connects AI to the rest of the digital world</span><span data-l="es">MCP: el “USB-C” que conecta la IA con el resto del mundo digital</span><span data-l="zh">MCP：连接 AI 与数字世界的“USB-C”</span></h1>
+          <p class="t-meta"><time datetime="2026-12-03" data-l="pt">3 de dezembro de 2026</time><time datetime="2026-12-03" data-l="en">December 3, 2026</time><time datetime="2026-12-03" data-l="es">3 de diciembre de 2026</time><time datetime="2026-12-03" data-l="zh">2026年12月3日</time> · <span data-l="pt">IA</span><span data-l="en">AI</span><span data-l="es">IA</span><span data-l="zh">AI</span></p>
+        </header>
+      </div>
+      <div class="prose" data-l="pt" lang="pt-BR"><p>Um modelo de IA sozinho só conversa. Para ele ler seu e-mail, consultar um banco de dados ou abrir um chamado, alguém precisa ligá-lo a esses sistemas. Durante anos, cada ligação era uma gambiarra feita sob medida. O <strong>MCP (Model Context Protocol)</strong> é a tentativa de acabar com isso: um padrão aberto para que qualquer aplicativo de IA fale com qualquer ferramenta, do mesmo jeito.</p>
+<h3>O problema que ele resolve</h3>
+<p>Com 5 apps de IA e 20 ferramentas, sem padrão você precisaria de até 100 integrações diferentes. Com um padrão em comum, são 25 peças: 5 de um lado, 20 do outro. É a mesma lógica da porta USB-C: um formato só, e tudo encaixa. Foi esse o argumento da Anthropic ao lançar o MCP em 25 de novembro de 2024, criado por David Soria Parra e Justin Spahr-Summers.</p>
+<h3>Como funciona por dentro</h3>
+<p>A especificação oficial usa mensagens JSON-RPC 2.0 e se inspira no Language Server Protocol, o padrão que fez editores de código entenderem qualquer linguagem. Há três papéis:</p>
+<ul>
+<li><strong>Host:</strong> o aplicativo de IA que o usuário abre (um chat, um editor de código). Ele cria os clientes e decide o que é permitido.</li>
+<li><strong>Cliente:</strong> um conector dentro do host, sempre ligado a um único servidor.</li>
+<li><strong>Servidor:</strong> o serviço que oferece capacidades, local no seu computador ou remoto na internet.</li>
+</ul>
+<p>O servidor pode oferecer três coisas, cada uma com um “dono” diferente: <strong>ferramentas</strong> (ações que o modelo decide executar, como “criar tarefa”), <strong>recursos</strong> (dados e contexto que o aplicativo escolhe mostrar) e <strong>prompts</strong> (roteiros prontos que o usuário aciona). A comunicação roda por <code>stdio</code> (local) ou por HTTP com streaming (remoto). Em conexões HTTP, a autorização segue OAuth 2.1.</p>
+<h3>Quem manda nele hoje</h3>
+<p>Em 9 de dezembro de 2025, a Anthropic doou o MCP à Agentic AI Foundation, um fundo da Linux Foundation cofundado por Anthropic, Block e OpenAI, com apoio de Google, Microsoft e AWS. Na prática, deixou de ser “o protocolo de uma empresa” e virou infraestrutura compartilhada. A versão mais recente da especificação (28/07/2026) tornou o protocolo sem estado, o que facilita escalar servidores, oficializou as extensões (como Tasks, para operações longas, e MCP Apps, para interfaces dentro da conversa) e marcou Sampling, Roots e Logging como descontinuados, com remoção possível só a partir de 28/07/2027.</p>
+<h3>Adoção: o que é fato e o que é número de blog</h3>
+<p>A Anthropic informou, em dezembro de 2025, mais de 10 mil servidores ativos e mais de 97 milhões de downloads mensais dos SDKs. Esses números são da própria criadora e não foram auditados por terceiros. Já a pesquisa independente é menos animadora sobre qualidade: um estudo de medição com 8.401 projetos em seis marketplaces concluiu que mais da metade era de baixo valor ou abandonada.</p>
+<h3>O que a ciência já encontrou sobre segurança</h3>
+<p>A própria especificação admite que ferramentas “representam execução arbitrária de código” e que o protocolo, sozinho, não consegue impor segurança. Os estudos acadêmicos confirmam o alerta:</p>
+<ul>
+<li>Uma análise de 1.899 servidores de código aberto (arXiv 2506.13538) identificou vulnerabilidades clássicas e categorias novas, ligadas à manutenção frágil e ao fluxo de controle não determinístico dos modelos.</li>
+<li>Um estudo com 67.057 servidores em seis registros públicos (arXiv 2510.16558) mostrou que a checagem de quem publica é fraca, o que abre espaço para servidores falsos ou sequestrados.</li>
+<li>O <strong>envenenamento de ferramentas</strong>, em que instruções maliciosas se escondem na descrição de uma ferramenta e o modelo as obedece, foi apontado como a fraqueza mais comum nos clientes testados (arXiv 2603.22489, sete clientes).</li>
+</ul>
+<p>Traduzindo: instalar um servidor MCP é como instalar uma dependência ou uma extensão de navegador. Vale a mesma desconfiança.</p><h3>Minha leitura</h3><blockquote>Para quem constrói produtos, o MCP muda a pergunta de “meu site tem API?” para “meu serviço sabe conversar com assistentes de IA?”. Para quem contrata, o cuidado é o mesmo de qualquer integração: dar a cada servidor só o acesso de que ele precisa e exigir confirmação humana antes de ações que não dá para desfazer.</blockquote></div>
+      <div class="prose" data-l="en" lang="en"><p>An AI model on its own can only chat. For it to read your email, query a database or open a support ticket, someone has to wire it to those systems. For years, each connection was a custom hack. <strong>MCP (Model Context Protocol)</strong> is the attempt to end that: an open standard so any AI app can talk to any tool the same way.</p>
+<h3>The problem it solves</h3>
+<p>With 5 AI apps and 20 tools, no standard means up to 100 separate integrations. With a shared standard it is 25 pieces: 5 on one side, 20 on the other. Same logic as the USB-C port: one shape, everything fits. That was Anthropic's argument when it launched MCP on November 25, 2024, created by David Soria Parra and Justin Spahr-Summers.</p>
+<h3>How it works inside</h3>
+<p>The official specification uses JSON-RPC 2.0 messages and takes inspiration from the Language Server Protocol, the standard that taught code editors to understand any language. There are three roles:</p>
+<ul>
+<li><strong>Host:</strong> the AI app the user opens (a chat, a code editor). It creates the clients and decides what is allowed.</li>
+<li><strong>Client:</strong> a connector inside the host, always tied to a single server.</li>
+<li><strong>Server:</strong> the service that offers capabilities, either local on your machine or remote on the internet.</li>
+</ul>
+<p>A server can offer three things, each with a different “owner”: <strong>tools</strong> (actions the model decides to run, like “create task”), <strong>resources</strong> (data and context the app chooses to show) and <strong>prompts</strong> (ready-made scripts the user triggers). Communication runs over <code>stdio</code> (local) or streaming HTTP (remote). On HTTP connections, authorization follows OAuth 2.1.</p>
+<h3>Who steers it today</h3>
+<p>On December 9, 2025, Anthropic donated MCP to the Agentic AI Foundation, a Linux Foundation fund co-founded by Anthropic, Block and OpenAI, with backing from Google, Microsoft and AWS. In practice it stopped being “one company's protocol” and became shared infrastructure. The latest specification (2026-07-28) made the protocol stateless, which makes servers easier to scale, made extensions official (such as Tasks for long operations and MCP Apps for interfaces inside the conversation), and deprecated Sampling, Roots and Logging, with removal possible only from July 28, 2027.</p>
+<h3>Adoption: what is fact and what is blog-post math</h3>
+<p>In December 2025 Anthropic reported more than 10,000 active servers and more than 97 million monthly SDK downloads. Those numbers come from the creator itself and were not audited by third parties. Independent research is less cheerful about quality: a measurement study of 8,401 projects across six marketplaces found that over half were low-value or abandoned.</p>
+<h3>What science has already found about security</h3>
+<p>The specification itself admits tools “represent arbitrary code execution” and that the protocol alone cannot enforce security. Academic studies confirm the warning:</p>
+<ul>
+<li>An analysis of 1,899 open-source servers (arXiv 2506.13538) found classic vulnerabilities and new categories tied to fragile maintenance and the non-deterministic control flow of models.</li>
+<li>A study of 67,057 servers across six public registries (arXiv 2510.16558) showed weak vetting of publishers, which leaves room for fake or hijacked servers.</li>
+<li><strong>Tool poisoning</strong>, where malicious instructions hide in a tool's description and the model obeys them, was named the most common weakness in the clients tested (arXiv 2603.22489, seven clients).</li>
+</ul>
+<p>In plain words: installing an MCP server is like installing a dependency or a browser extension. The same suspicion applies.</p><h3>My take</h3><blockquote>For people building products, MCP changes the question from “does my site have an API?” to “can my service talk to AI assistants?”. For people hiring, the care is the same as with any integration: give each server only the access it needs and require human confirmation before actions that cannot be undone.</blockquote></div>
+      <div class="prose" data-l="es" lang="es"><p>Un modelo de IA por sí solo solo conversa. Para que lea tu correo, consulte una base de datos o abra un ticket, alguien tiene que conectarlo a esos sistemas. Durante años, cada conexión fue un parche a medida. <strong>MCP (Model Context Protocol)</strong> es el intento de acabar con eso: un estándar abierto para que cualquier aplicación de IA hable con cualquier herramienta de la misma manera.</p>
+<h3>El problema que resuelve</h3>
+<p>Con 5 apps de IA y 20 herramientas, sin estándar necesitarías hasta 100 integraciones distintas. Con un estándar común son 25 piezas: 5 de un lado, 20 del otro. Es la misma lógica del puerto USB-C: una sola forma y todo encaja. Ese fue el argumento de Anthropic al lanzar MCP el 25 de noviembre de 2024, creado por David Soria Parra y Justin Spahr-Summers.</p>
+<h3>Cómo funciona por dentro</h3>
+<p>La especificación oficial usa mensajes JSON-RPC 2.0 y se inspira en el Language Server Protocol, el estándar que enseñó a los editores de código a entender cualquier lenguaje. Hay tres roles:</p>
+<ul>
+<li><strong>Host:</strong> la aplicación de IA que abre el usuario (un chat, un editor de código). Crea los clientes y decide qué se permite.</li>
+<li><strong>Cliente:</strong> un conector dentro del host, siempre ligado a un único servidor.</li>
+<li><strong>Servidor:</strong> el servicio que ofrece capacidades, local en tu equipo o remoto en internet.</li>
+</ul>
+<p>Un servidor puede ofrecer tres cosas, cada una con un “dueño” distinto: <strong>herramientas</strong> (acciones que el modelo decide ejecutar, como “crear tarea”), <strong>recursos</strong> (datos y contexto que la aplicación decide mostrar) y <strong>prompts</strong> (guiones listos que activa el usuario). La comunicación va por <code>stdio</code> (local) o por HTTP con streaming (remoto). En conexiones HTTP, la autorización sigue OAuth 2.1.</p>
+<h3>Quién lo gobierna hoy</h3>
+<p>El 9 de diciembre de 2025, Anthropic donó MCP a la Agentic AI Foundation, un fondo de la Linux Foundation cofundado por Anthropic, Block y OpenAI, con apoyo de Google, Microsoft y AWS. En la práctica dejó de ser “el protocolo de una empresa” y pasó a ser infraestructura compartida. La versión más reciente de la especificación (28/07/2026) volvió el protocolo sin estado, lo que facilita escalar servidores, oficializó las extensiones (como Tasks, para operaciones largas, y MCP Apps, para interfaces dentro de la conversación) y marcó Sampling, Roots y Logging como obsoletos, con eliminación posible solo desde el 28/07/2027.</p>
+<h3>Adopción: qué es hecho y qué es cifra de blog</h3>
+<p>En diciembre de 2025 Anthropic informó más de 10.000 servidores activos y más de 97 millones de descargas mensuales de los SDK. Esas cifras vienen de la propia creadora y no fueron auditadas por terceros. La investigación independiente es menos optimista sobre la calidad: un estudio de medición con 8.401 proyectos en seis marketplaces concluyó que más de la mitad eran de bajo valor o estaban abandonados.</p>
+<h3>Lo que la ciencia ya encontró sobre seguridad</h3>
+<p>La propia especificación admite que las herramientas “representan ejecución arbitraria de código” y que el protocolo, por sí solo, no puede imponer seguridad. Los estudios académicos confirman la advertencia:</p>
+<ul>
+<li>Un análisis de 1.899 servidores de código abierto (arXiv 2506.13538) identificó vulnerabilidades clásicas y categorías nuevas, ligadas al mantenimiento frágil y al flujo de control no determinista de los modelos.</li>
+<li>Un estudio con 67.057 servidores en seis registros públicos (arXiv 2510.16558) mostró que la verificación de quién publica es débil, lo que abre espacio a servidores falsos o secuestrados.</li>
+<li>El <strong>envenenamiento de herramientas</strong>, en que instrucciones maliciosas se esconden en la descripción de una herramienta y el modelo las obedece, fue señalado como la debilidad más común en los clientes probados (arXiv 2603.22489, siete clientes).</li>
+</ul>
+<p>En resumen: instalar un servidor MCP es como instalar una dependencia o una extensión del navegador. Corresponde la misma desconfianza.</p><h3>Mi lectura</h3><blockquote>Para quien construye productos, MCP cambia la pregunta de “¿mi sitio tiene API?” a “¿mi servicio sabe conversar con asistentes de IA?”. Para quien contrata, el cuidado es el de cualquier integración: dar a cada servidor solo el acceso que necesita y exigir confirmación humana antes de acciones irreversibles.</blockquote></div>
+      <div class="prose" data-l="zh" lang="zh-CN"><p>单独的 AI 模型只会聊天。要让它读取你的邮件、查询数据库或创建工单，就得有人把它接到这些系统上。多年来，每一次对接都是临时拼凑。<strong>MCP（Model Context Protocol）</strong>想终结这种局面：一个开放标准，让任何 AI 应用都能用同样的方式与任何工具对话。</p>
+<h3>它解决的问题</h3>
+<p>有 5 个 AI 应用和 20 个工具时，没有标准最多需要 100 种不同的集成；有了共同标准，只需 25 个部件：一边 5 个，另一边 20 个。逻辑和 USB-C 接口一样：一种形状，处处通用。Anthropic 在 2024 年 11 月 25 日发布 MCP 时就是这样论证的，创建者是 David Soria Parra 和 Justin Spahr-Summers。</p>
+<h3>内部如何运作</h3>
+<p>官方规范使用 JSON-RPC 2.0 消息，并借鉴了 Language Server Protocol（让代码编辑器能理解任何语言的标准）。其中有三种角色：</p>
+<ul>
+<li><strong>Host（宿主）：</strong>用户打开的 AI 应用（聊天窗口、代码编辑器），负责创建客户端并决定允许什么。</li>
+<li><strong>Client（客户端）：</strong>宿主内部的连接器，始终只对应一个服务器。</li>
+<li><strong>Server（服务器）：</strong>提供能力的服务，可以在本机运行，也可以在互联网上远程运行。</li>
+</ul>
+<p>服务器可以提供三类东西，各有不同的“控制者”：<strong>工具</strong>（由模型决定执行的操作，如“创建任务”）、<strong>资源</strong>（应用选择展示的数据和上下文）和<strong>提示</strong>（由用户触发的现成模板）。通信通过 <code>stdio</code>（本地）或流式 HTTP（远程）进行，HTTP 连接的授权遵循 OAuth 2.1。</p>
+<h3>如今由谁主导</h3>
+<p>2025 年 12 月 9 日，Anthropic 将 MCP 捐赠给 Agentic AI Foundation，这是 Linux Foundation 旗下的基金，由 Anthropic、Block 和 OpenAI 共同发起，Google、Microsoft 和 AWS 提供支持。实际上，它不再是“一家公司的协议”，而成了共享基础设施。最新规范（2026-07-28）让协议变为无状态，便于扩展服务器；正式确立了扩展机制（如用于长任务的 Tasks 和用于对话内界面的 MCP Apps）；并将 Sampling、Roots 和 Logging 标记为弃用，最早要到 2027 年 7 月 28 日之后才可能移除。</p>
+<h3>采用情况：哪些是事实，哪些只是博客里的数字</h3>
+<p>2025 年 12 月，Anthropic 称活跃服务器超过 1 万个，SDK 月下载量超过 9700 万次。这些数字来自创建者自己，未经第三方审计。独立研究对质量的评价则没那么乐观：一项覆盖六个市场、8401 个项目的测量研究发现，超过一半属于低价值或已被废弃。</p>
+<h3>科学研究在安全方面的发现</h3>
+<p>规范本身就承认，工具“相当于任意代码执行”，且协议本身无法强制保证安全。学术研究印证了这一警告：</p>
+<ul>
+<li>对 1899 个开源服务器的分析（arXiv 2506.13538）发现了传统漏洞，以及与维护不善和模型非确定性控制流相关的新类别。</li>
+<li>对六个公共注册中心共 67057 个服务器的研究（arXiv 2510.16558）显示，对发布者的审核薄弱，为假冒或被劫持的服务器留下了空间。</li>
+<li><strong>工具投毒</strong>（恶意指令藏在工具描述里，模型会照做）被指为受测客户端中最常见的弱点（arXiv 2603.22489，共七个客户端）。</li>
+</ul>
+<p>通俗地说：安装一个 MCP 服务器就像安装一个依赖库或浏览器扩展，需要同样的警惕。</p><h3>我的看法</h3><blockquote>对产品构建者来说，MCP 把问题从“我的网站有 API 吗？”变成“我的服务能与 AI 助手对话吗？”。对采购方来说，注意事项与任何集成相同：只给每个服务器它所需的权限，并在不可撤销的操作前要求人工确认。</blockquote></div>
+      <section class="t-sources" aria-labelledby="src-h"><h2 id="src-h"><span data-l="pt">Fontes</span><span data-l="en">Sources</span><span data-l="es">Fuentes</span><span data-l="zh">来源</span></h2><ul><li><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Anthropic: Introducing the Model Context Protocol</a> (25/11/2024)</li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/index" target="_blank" rel="noopener noreferrer">Model Context Protocol: specification 2026-07-28</a></li><li><a href="https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Anthropic: Donating MCP and establishing the Agentic AI Foundation</a> (09/12/2025)</li><li><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation: formation of the Agentic AI Foundation</a></li><li><a href="https://arxiv.org/abs/2506.13538" target="_blank" rel="noopener noreferrer">arXiv 2506.13538: Studying the Security and Maintainability of MCP Servers</a></li><li><a href="https://arxiv.org/abs/2509.25292" target="_blank" rel="noopener noreferrer">arXiv 2509.25292: A Measurement Study of Model Context Protocol Ecosystem</a></li><li><a href="https://arxiv.org/abs/2510.16558" target="_blank" rel="noopener noreferrer">arXiv 2510.16558: A First Look at the Security Issues in the MCP Ecosystem</a></li><li><a href="https://arxiv.org/abs/2603.22489" target="_blank" rel="noopener noreferrer">arXiv 2603.22489: MCP Threat Modeling and Prompt Injection with Tool Poisoning</a></li><li><a href="https://dl.acm.org/doi/10.1145/3796519" target="_blank" rel="noopener noreferrer">ACM: Model Context Protocol, Landscape, Security Threats, and Future Research Directions</a></li></ul></section>
+      <nav class="t-pager" aria-label="Posts"><a href="/thoughts/service-as-software" rel="prev"><span data-l="pt">&larr; Mais antigo: Service as Software: deixar de comprar a ferramenta e passar a comprar o resultado</span><span data-l="en">&larr; Older: Service as Software: from buying the tool to buying the result</span><span data-l="es">&larr; Más antiguo: Service as Software: dejar de comprar la herramienta y empezar a comprar el resultado</span><span data-l="zh">&larr; 较旧: Service as Software：从购买工具到购买结果</span></a></nav>
+    </article>
+  </main>
+
+  <div class="lang-select-wrapper">
+    <select class="lang-select" id="lang-switcher">
+      <option value="pt">português</option>
+      <option value="en">english</option>
+      <option value="es">español</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+
+  <script>
+    var HL = { pt: "pt-BR", en: "en", es: "es", zh: "zh-CN" };
+    var sw = document.getElementById("lang-switcher");
+    var saved = "pt"; try { saved = localStorage.getItem("lang") || "pt"; } catch (e) {}
+    function apply(l) { document.documentElement.dataset.lang = l; document.documentElement.lang = HL[l] || "pt-BR"; }
+    sw.value = saved; apply(saved);
+    sw.addEventListener("change", function () { try { localStorage.setItem("lang", sw.value); } catch (e) {} apply(sw.value); });
+    var cp = document.getElementById("copy-link");
+    if (cp) cp.addEventListener("click", function () {
+      var l = document.documentElement.dataset.lang || "pt";
+      var done = function () { var o = cp.innerHTML; cp.textContent = cp.getAttribute("data-ok-" + l) || "ok"; setTimeout(function () { cp.innerHTML = o; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href.split("#")[0]).then(done, done); else done();
+    });
+  </script>
+  <script src="/lang-select.js?v=2"></script>
+  <script src="/theme.js?v=2" defer></script>
+  <script src="/stack-hover.js?v=1" defer></script>
+</body>
+
+</html>

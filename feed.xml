@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Lucas Gava - Pensamentos</title>
+  <link>https://lucasgava.com/thoughts/</link>
+  <description>Tecnologia que vale a pena acompanhar, com resumo, fonte e a minha leitura para quem trabalha com front-end.</description>
+  <language>pt-BR</language>
+  <item>
+    <title>MCP: o “USB-C” que liga a IA ao resto do mundo digital</title>
+    <link>https://lucasgava.com/thoughts/mcp-model-context-protocol</link>
+    <guid isPermaLink="true">https://lucasgava.com/thoughts/mcp-model-context-protocol</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description>O que o Model Context Protocol é, como funciona por dentro, quem manda nele hoje e o que a pesquisa acadêmica já descobriu sobre seus riscos.</description>
+  </item>
+  <item>
+    <title>Service as Software: deixar de comprar a ferramenta e passar a comprar o resultado</title>
+    <link>https://lucasgava.com/thoughts/service-as-software</link>
+    <guid isPermaLink="true">https://lucasgava.com/thoughts/service-as-software</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A tese de que agentes de IA vão transformar software em serviço, o que os dados e os estudos acadêmicos confirmam e o que ainda é aposta.</description>
+  </item>
+</channel>
+</rss>

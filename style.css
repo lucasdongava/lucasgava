@@ -145,3 +145,11 @@ main {
   ::view-transition-new(root) { animation: none; }
   .stack-pill, .ls-menu { transition: none; }
 }
+
+/* ---------- botao do blog (quadrado), ao lado do tema ---------- */
+.blog-corner { position: fixed; top: 16px; right: 96px; z-index: 20; view-transition-name: blog-btn; }
+.blog-btn[aria-current="page"] { opacity: 1; }
+::view-transition-group(blog-btn) { animation: none; }
+::view-transition-old(blog-btn) { display: none; }
+::view-transition-new(blog-btn) { animation: none; }
+@media (max-width: 640px) { .blog-corner { top: 12px; right: 92px; } }

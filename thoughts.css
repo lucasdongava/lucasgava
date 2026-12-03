@@ -1,0 +1,38 @@
+/* Blog (/thoughts): idioma por [data-l] + prosa. Usa as variaveis do style.css. */
+html:not([data-lang]) [data-l]:not([data-l="pt"]),
+html[data-lang="pt"] [data-l]:not([data-l="pt"]),
+html[data-lang="en"] [data-l]:not([data-l="en"]),
+html[data-lang="es"] [data-l]:not([data-l="es"]),
+html[data-lang="zh"] [data-l]:not([data-l="zh"]) { display: none; }
+
+.t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--text-tertiary); }
+.t-top a { transition: color var(--duration-snappy) ease; }
+@media (hover: hover) { .t-top a:hover { color: var(--text-primary); } }
+.t-head { display: flex; flex-direction: column; gap: 8px; }
+.t-title { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; color: var(--text-primary); text-wrap: balance; }
+.t-meta { color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.t-lede { color: var(--text-secondary); line-height: 24px; }
+.stack-meta { color: var(--text-tertiary); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+
+.prose { display: flex; flex-direction: column; gap: 16px; align-self: stretch; line-height: 24px; color: var(--text-secondary); font-size: 15px; }
+.prose h3 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-top: 16px; }
+.prose a { color: var(--text-primary); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--border-strong); text-underline-offset: 3px; transition: text-decoration-color var(--duration-snappy) ease; }
+.prose a:hover { text-decoration-color: var(--text-tertiary); }
+.prose ul { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--background-tertiary); padding: .1em .35em; border-radius: 4px; color: var(--text-primary); }
+.prose pre { background: var(--background-tertiary); border-radius: 10px; padding: 14px 16px; overflow-x: auto; line-height: 20px; }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { padding: 14px 16px; border-radius: 10px; background: var(--background-tertiary); color: var(--text-primary); }
+
+.t-sources { display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
+.t-sources h2 { font-size: inherit; font-weight: 500; color: var(--text-primary); }
+.t-sources ul { display: flex; flex-direction: column; gap: 6px; list-style: none; }
+.t-sources a { color: var(--text-secondary); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.t-sources a:hover { text-decoration-color: var(--text-tertiary); }
+
+.t-pager { display: flex; justify-content: space-between; gap: 24px; align-self: stretch; padding-top: 16px; border-top: 1px solid var(--border-secondary); color: var(--text-tertiary); }
+.t-pager a { transition: color var(--duration-snappy) ease; max-width: 48%; }
+.t-pager a:last-child { text-align: right; margin-left: auto; }
+@media (hover: hover) { .t-pager a:hover { color: var(--text-primary); } }
+.t-copy { color: var(--text-tertiary); transition: color var(--duration-snappy) ease; }
+@media (hover: hover) { .t-copy:hover { color: var(--text-primary); } }
