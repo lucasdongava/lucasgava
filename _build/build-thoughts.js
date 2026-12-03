@@ -121,7 +121,7 @@ function listing() {
 <body>
   <main class="t-main">
     <div class="layout">
-      <div class="t-nav"><a href="/">${multi("span", "", l => "&larr; " + esc(UI.home[l]))}</a></div>
+      <div class="t-nav"><a href="/">${multi("span", "", l => esc(UI.home[l]))}</a></div>
       <header class="t-hero">
         <h1>${multi("span", "", l => esc(UI.title[l]))}</h1>
         <p>${multi("span", "", l => esc(UI.lede[l]))}</p>
@@ -151,7 +151,7 @@ function postPage(p, i) {
   const newer = posts[i - 1], older = posts[i + 1];
   const sources = (p.sources || []).length ? `<section class="t-sources" aria-labelledby="src-h"><h2 id="src-h">${multi("span", "", l => esc(UI.sources[l]))}</h2><ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>${s.date ? " (" + esc(s.date) + ")" : ""}</li>`).join("")}</ul></section>` : "";
   const take = p.take ? `<h3>${multi("span", "", l => esc(UI.take[l]))}</h3>${multi("blockquote", "", l => plain(p.take[l]) && esc(plain(p.take[l])))}` : "";
-  const pager = (newer || older) ? `<nav class="t-pager" aria-label="Posts">${older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => "&larr; " + esc(UI.older[l]) + ": " + esc(older.title[l]))}</a>` : "<span></span>"}${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.newer[l]) + ": " + esc(newer.title[l]) + " &rarr;")}</a>` : ""}</nav>` : "";
+  const pager = (newer || older) ? `<nav class="t-pager" aria-label="Posts">${older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]) + ": " + esc(older.title[l]))}</a>` : "<span></span>"}${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.newer[l]) + ": " + esc(newer.title[l]))}</a>` : ""}</nav>` : "";
   const copyAttrs = LANGS.map(l => `data-ok-${l}="${esc(UI.copied[l])}"`).join(" ");
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -181,7 +181,7 @@ function postPage(p, i) {
   <main class="t-main">
     <article class="layout t-wrap">
       <div class="post-col">
-        <div class="t-nav"><a href="/thoughts/">${multi("span", "", l => "&larr; " + esc(UI.back[l]))}</a>${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.next[l]) + " &rarr;")}</a>` : (older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]) + " &rarr;")}</a>` : "")}</div>
+        <div class="t-nav"><a href="/thoughts/">${multi("span", "", l => esc(UI.back[l]))}</a>${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.next[l]))}</a>` : (older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]))}</a>` : "")}</div>
         <h1 class="post-title">${multi("span", "", l => esc(p.title[l]))}</h1>
       </div>
       <div class="post-cover"><div class="img grad g${gi(p, i)}" role="img" aria-label="${esc(p.title.pt)}"></div></div>
@@ -246,7 +246,7 @@ function homeSection() {
             ${latest.map(p => stackRow(p, "thoughts/" + p.slug)).join("\n            ")}
           </ul>
         </div>
-        <a class="more-btn" href="thoughts/">${multi("span", "", l => esc(UI.more[l]))} &rarr;</a>
+        <a class="more-btn" href="thoughts/">${multi("span", "", l => esc(UI.more[l]))}</a>
       </section>
       <!-- thoughts:end -->`;
 }
