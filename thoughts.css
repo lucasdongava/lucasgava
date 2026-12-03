@@ -7,16 +7,6 @@ html[data-lang="es"] [data-l]:not([data-l="es"]),
 html[data-lang="zh"] [data-l]:not([data-l="zh"]) { display: none; }
 
 /* ---------- capas (gradientes monocromaticos, como no Solen) ---------- */
-:root { --q0: radial-gradient(60% 50% at 30% 0%, #cfcfd3, transparent), radial-gradient(40% 40% at 100% 60%, #fafafb, transparent), linear-gradient(110deg, #ededf0 0%, #8d8d93 45%, #c6c6cb 100%); --q1: linear-gradient(90deg, #3f3f45, #5c5c63 8%, #9a9aa1 20%, #8a8a91 35%, #8a8a91 65%, #9a9aa1 80%, #5c5c63 92%, #3f3f45); --q2: radial-gradient(120% 115% at 50% -25%, #e8e8ea 30%, #c2c2c7 62%, #9a9aa0 74%, #6d6d74 84%, #3c3c42 94%, #0e0e10 110%); --q3: linear-gradient(100deg, #d8d8dc 0%, #7b7b82 45%, #232327 100%); --q4: radial-gradient(60% 60% at 90% 10%, #dcdce0, transparent), radial-gradient(60% 60% at 5% 100%, #a8a8af, transparent), linear-gradient(120deg, #2b2b31, #7e7e86); --q5: radial-gradient(55% 55% at 72% 78%, #ececed, transparent), radial-gradient(60% 60% at 20% 55%, #9b9ba2, transparent), linear-gradient(145deg, #2a2a30, #c9c9ce); --q6: radial-gradient(70% 36% at 50% 55%, #e4e4e6, transparent), radial-gradient(90% 50% at 50% 55%, #6a6a71, transparent), linear-gradient(180deg, #111118, #0d0d12); }
-.grad { background-color: #d6d6da; background-size: cover; background-position: center; }
-.g0 { background-image: var(--q0); }
-.g1 { background-image: var(--q1); }
-.g2 { background-image: var(--q2); }
-.g3 { background-image: var(--q3); }
-.g4 { background-image: var(--q4); }
-.g5 { background-image: var(--q5); }
-.g6 { background-image: var(--q6); }
-html[data-theme="dark"] .grad { filter: invert(1) brightness(.78); }
 
 /* ---------- paginas do blog: coluna larga ---------- */
 main.t-main { width: min(1040px, 100% - 48px); padding-bottom: 96px; }
@@ -52,10 +42,7 @@ main.t-main .layout { gap: 56px; }
 .prose a { color: var(--text-primary); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .prose ul { margin: 0 0 22px; padding-left: 20px; list-style: disc; display: flex; flex-direction: column; gap: 8px; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: var(--background-tertiary); padding: .12em .38em; border-radius: 5px; color: var(--text-primary); }
-.prose blockquote { position: relative; overflow: hidden; margin: 36px 0; padding: 22px 26px; border-radius: 14px; color: var(--text-primary); font-weight: 500; font-size: 16px; line-height: 1.6; }
-.prose blockquote::before { content: ""; position: absolute; inset: 0; background-image: var(--qbg); background-size: cover; opacity: .18; }
-html[data-theme="dark"] .prose blockquote::before { filter: invert(1); }
-.prose blockquote span { position: relative; }
+.prose blockquote { margin: 36px 0; padding: 22px 26px; border-radius: 14px; background: var(--background-tertiary); color: var(--text-primary); font-weight: 500; font-size: 16px; line-height: 1.6; }
 
 .t-sources { margin-top: 8px; font-size: 12.5px; line-height: 1.5; }
 .t-sources summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; color: var(--text-tertiary); user-select: none; transition: color var(--duration-snappy) ease; }
@@ -90,3 +77,13 @@ html[data-theme="dark"] .prose blockquote::before { filter: invert(1); }
   .post-cover { margin: 26px auto 32px; }
   .post-cover .img { border-radius: 12px; aspect-ratio: 16/10; }
 }
+
+/* ---------- ilustracoes (linha, mesmas formas dos botoes do canto) ---------- */
+.art { display: flex; align-items: center; justify-content: center; background: var(--background-tertiary); color: var(--text-primary); }
+.art svg { width: 100%; height: 100%; display: block; }
+.art .soft { opacity: .35; }
+.art .fill { fill: var(--background-tertiary); }
+.art .solid { fill: currentColor; stroke: none; }
+.art .cut { stroke: var(--background-tertiary); }
+.t-sources ul { overflow: hidden; }
+.t-sources.closing .chev { transform: none; }

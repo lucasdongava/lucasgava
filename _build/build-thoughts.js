@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "3"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "4"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -73,6 +73,27 @@ const SCRIPT = `<script>
     function apply(l) { document.documentElement.dataset.lang = l; document.documentElement.lang = HL[l] || "pt-BR"; }
     sw.value = saved; apply(saved);
     sw.addEventListener("change", function () { try { localStorage.setItem("lang", sw.value); } catch (e) {} apply(sw.value); });
+    document.querySelectorAll("details.t-sources").forEach(function (d) {
+      var sm = d.querySelector("summary"), ul = d.querySelector("ul"), run = null;
+      var EASE = "cubic-bezier(.215,.61,.355,1)";
+      sm.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.open = !d.open; return; }
+        if (run) run.cancel();
+        if (!d.open) {
+          d.open = true;
+          var h = ul.offsetHeight;
+          run = ul.animate([{ height: "0px", marginTop: "0px", opacity: 0 }, { height: h + "px", marginTop: "12px", opacity: 1 }], { duration: 320, easing: EASE });
+          run.onfinish = function () { run = null; };
+        } else {
+          d.classList.add("closing");
+          var h2 = ul.offsetHeight;
+          run = ul.animate([{ height: h2 + "px", marginTop: "12px", opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 260, easing: EASE });
+          run.onfinish = function () { d.open = false; d.classList.remove("closing"); run = null; };
+          run.oncancel = function () { d.classList.remove("closing"); };
+        }
+      });
+    });
     var cp = document.getElementById("copy-link");
     if (cp) cp.addEventListener("click", function () {
       var l = document.documentElement.dataset.lang || "pt";
@@ -89,8 +110,9 @@ const ld = o => `<script type="application/ld+json">\n  ${JSON.stringify(o)}\n  
 
 const stackRow = (p, href) => `<li class="stack-item"><a class="stack-row" href="${href}">${multi("span", "stack-meta", l => esc(fmt(p.date, l)) + " · " + esc(p.tag[l]))}${multi("span", "stack-title", l => esc(p.title[l]))}${multi("span", "stack-desc", l => esc(p.excerpt[l]))}</a></li>`;
 
+const art = p => `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p.art || ""}</svg>`;
 const gi = (p, i) => (p.g != null ? p.g : i) % 7;
-const card = (p, i) => `<a class="bcard" href="/thoughts/${p.slug}"><div class="thumb grad g${gi(p, i)}" aria-hidden="true"></div><div class="txt"><div class="meta">${multi("span", "", l => esc(fmt(p.date, l)) + " &middot; " + esc(p.tag[l]))}</div><div><h2>${multi("span", "", l => esc(p.title[l]))}</h2><p>${multi("span", "", l => esc(p.excerpt[l]))}</p></div></div></a>`;
+const card = (p, i) => `<a class="bcard" href="/thoughts/${p.slug}"><div class="thumb art" aria-hidden="true">${art(p)}</div><div class="txt"><div class="meta">${multi("span", "", l => esc(fmt(p.date, l)) + " &middot; " + esc(p.tag[l]))}</div><div><h2>${multi("span", "", l => esc(p.title[l]))}</h2><p>${multi("span", "", l => esc(p.excerpt[l]))}</p></div></div></a>`;
 
 /* ---------- listagem ---------- */
 function listing() {
@@ -184,8 +206,8 @@ function postPage(p, i) {
         <div class="t-nav"><a href="/thoughts/">${multi("span", "", l => esc(UI.back[l]))}</a>${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.next[l]))}</a>` : (older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]))}</a>` : "")}</div>
         <h1 class="post-title">${multi("span", "", l => esc(p.title[l]))}</h1>
       </div>
-      <div class="post-cover"><div class="img grad g${gi(p, i)}" role="img" aria-label="${esc(p.title.pt)}"></div></div>
-      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${p.body[l]}${p.take ? `<blockquote class="grad-q" style="--qbg:var(--q${gi(p, i)})"><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
+      <div class="post-cover"><div class="img art" role="img" aria-label="${esc(p.title.pt)}">${art(p)}</div></div>
+      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${p.body[l]}${p.take ? `<blockquote><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
       <div class="post-col">
         ${sources}
         <div class="byline"><span class="who">Lucas Gava</span><time class="when" datetime="${p.date}">${multi("span", "", l => esc(fmt(p.date, l)))} &middot; ${multi("span", "", l => esc(p.tag[l]))}</time><button type="button" class="t-copy" id="copy-link" ${copyAttrs}>${multi("span", "", l => esc(UI.copy[l]))}</button></div>

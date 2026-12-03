@@ -3,7 +3,16 @@ const fs = require("fs"), path = require("path");
 
 const mcp = {
   slug: "mcp-model-context-protocol",
-  g: 5,
+  art: `
+<circle class="soft" cx="200" cy="200" r="150" stroke-dasharray="3 9"/>
+<path d="M200 200 90 100M200 200 310 100M200 200 90 300M200 200 310 300"/>
+<circle class="fill" cx="90" cy="100" r="30"/>
+<polygon class="fill" points="310,70 344,126 276,126"/>
+<polygon class="fill" points="90,270 124,326 56,326"/>
+<circle class="fill" cx="310" cy="300" r="30"/>
+<rect class="fill" x="150" y="150" width="100" height="100" rx="8"/>
+<rect class="solid" x="184" y="184" width="32" height="32" rx="4"/>
+<circle class="solid" cx="90" cy="100" r="7"/><circle class="solid" cx="310" cy="300" r="7"/>`,
   date: "2026-12-03",
   tag: { pt: "IA", en: "AI", es: "IA", zh: "AI" },
   title: {
@@ -133,7 +142,17 @@ const mcp = {
 
 const sas = {
   slug: "service-as-software",
-  g: 2,
+  art: `
+<g transform="translate(200 200) scale(1.2) translate(-213 -200)">
+<rect class="soft" x="34" y="160" width="80" height="80" rx="8" stroke-dasharray="5 7"/>
+<path class="soft" d="M54 190h40M54 210h26"/>
+<path d="M124 200h38M150 188l12 12-12 12"/>
+<polygon class="fill" points="210,165.5 249.1,229.9 170.9,229.9"/>
+<circle class="solid" cx="210" cy="203" r="6"/>
+<path d="M258 200h38M284 188l12 12-12 12"/>
+<circle class="solid" cx="346" cy="200" r="46"/>
+<path class="cut" d="M326 202l14 14 28-30" stroke-width="5"/>
+</g>`,
   date: "2026-12-03",
   tag: { pt: "Negócios e IA", en: "Business and AI", es: "Negocios e IA", zh: "商业与 AI" },
   title: {
