@@ -145,7 +145,7 @@ const mcp = {
 const sas = {
   slug: "service-as-software",
   art: `
-<g transform="translate(200 200) scale(1.2) translate(-213 -200)">
+<g transform="translate(200 200) scale(1.04) translate(-213 -200)">
 <rect class="soft" x="34" y="160" width="80" height="80" rx="8" stroke-dasharray="5 7"/>
 <path class="soft" d="M54 190h40M54 210h26"/>
 <path class="flow" d="M124 200h26"/><path d="M150 188l12 12-12 12"/>
@@ -271,5 +271,5 @@ const sas = {
   ]
 };
 
-fs.writeFileSync(path.join(__dirname, "posts.json"), JSON.stringify([mcp, sas], null, 2), "utf8");
+fs.writeFileSync(path.join(__dirname, "posts.json"), JSON.stringify([require("./post-ifa.js"), mcp, sas], null, 2), "utf8");
 console.log("posts.json ok");
