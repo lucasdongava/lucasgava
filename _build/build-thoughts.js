@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "4"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "5"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -110,7 +110,9 @@ const ld = o => `<script type="application/ld+json">\n  ${JSON.stringify(o)}\n  
 
 const stackRow = (p, href) => `<li class="stack-item"><a class="stack-row" href="${href}">${multi("span", "stack-meta", l => esc(fmt(p.date, l)) + " · " + esc(p.tag[l]))}${multi("span", "stack-title", l => esc(p.title[l]))}${multi("span", "stack-desc", l => esc(p.excerpt[l]))}</a></li>`;
 
-const art = p => `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p.art || ""}</svg>`;
+const svgx = (inner, vb) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner || ""}</svg>`;
+const art = p => svgx(p.art, "0 0 400 400");
+const withFig = (html, p, l) => p.figure ? html.replace("</p>", m => m + `<figure class="fig"><div class="fig-box art">${svgx(p.figure.svg, "0 0 640 230")}</div><figcaption>${esc(p.figure.caption[l])}</figcaption></figure>`) : html;
 const gi = (p, i) => (p.g != null ? p.g : i) % 7;
 const card = (p, i) => `<a class="bcard" href="/thoughts/${p.slug}"><div class="thumb art" aria-hidden="true">${art(p)}</div><div class="txt"><div class="meta">${multi("span", "", l => esc(fmt(p.date, l)) + " &middot; " + esc(p.tag[l]))}</div><div><h2>${multi("span", "", l => esc(p.title[l]))}</h2><p>${multi("span", "", l => esc(p.excerpt[l]))}</p></div></div></a>`;
 
@@ -207,7 +209,7 @@ function postPage(p, i) {
         <h1 class="post-title">${multi("span", "", l => esc(p.title[l]))}</h1>
       </div>
       <div class="post-cover"><div class="img art" role="img" aria-label="${esc(p.title.pt)}">${art(p)}</div></div>
-      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${p.body[l]}${p.take ? `<blockquote><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
+      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${withFig(p.body[l], p, l)}${p.take ? `<blockquote><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
       <div class="post-col">
         ${sources}
         <div class="byline"><span class="who">Lucas Gava</span><time class="when" datetime="${p.date}">${multi("span", "", l => esc(fmt(p.date, l)))} &middot; ${multi("span", "", l => esc(p.tag[l]))}</time><button type="button" class="t-copy" id="copy-link" ${copyAttrs}>${multi("span", "", l => esc(UI.copy[l]))}</button></div>

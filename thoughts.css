@@ -87,3 +87,24 @@ main.t-main .layout { gap: 56px; }
 .art .cut { stroke: var(--background-tertiary); }
 .t-sources ul { overflow: hidden; }
 .t-sources.closing .chev { transform: none; }
+
+.art .lbl { fill: var(--text-tertiary); stroke: none; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fig { margin: 32px 0 36px; }
+.fig-box { border-radius: 14px; padding: 20px 16px; }
+.fig-box svg { height: auto; }
+.fig figcaption { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--text-tertiary); }
+
+/* ---------- movimento (desligado com "reduzir movimento") ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .art .flow { stroke-dasharray: 4 11; animation: art-flow 1.5s linear infinite; }
+  .art .orbit { transform-origin: 200px 200px; animation: art-spin 60s linear infinite; }
+  .art .pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 2.6s ease-in-out infinite; }
+  .art .pop { transform-box: fill-box; transform-origin: center; animation: art-pop 4.5s ease-in-out infinite; }
+  .art .draw { stroke-dasharray: 1 2; animation: art-draw 4.5s ease-in-out infinite; }
+  @keyframes art-flow { to { stroke-dashoffset: -15; } }
+  @keyframes art-spin { to { transform: rotate(360deg); } }
+  @keyframes art-pulse { 50% { transform: scale(.65); } }
+  @keyframes art-pop { 0%, 28% { transform: scale(.88); } 48% { transform: scale(1.07); } 66%, 100% { transform: scale(1); } }
+  @keyframes art-draw { 0%, 32% { stroke-dashoffset: 1; } 58%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .art .flow { stroke-dasharray: none; opacity: .0; } }
