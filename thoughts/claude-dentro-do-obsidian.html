@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <title>Claude dentro do Obsidian, e o que isso muda nas suas anotações - Lucas Gava</title>
+  <meta name="description" content="Ligar um agente de IA ao seu vault é fácil. A pergunta que importa é o que você deixa ele fazer lá dentro.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lucasgava.com/thoughts/claude-dentro-do-obsidian">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude dentro do Obsidian, e o que isso muda nas suas anotações - Lucas Gava">
+  <meta property="og:description" content="Ligar um agente de IA ao seu vault é fácil. A pergunta que importa é o que você deixa ele fazer lá dentro.">
+  <meta property="og:url" content="https://lucasgava.com/thoughts/claude-dentro-do-obsidian">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:author" content="Lucas Gava">
+  <meta property="article:tag" content="Ferramentas">
+  <meta name="twitter:title" content="Claude dentro do Obsidian, e o que isso muda nas suas anotações - Lucas Gava">
+  <meta name="twitter:description" content="Ligar um agente de IA ao seu vault é fácil. A pergunta que importa é o que você deixa ele fazer lá dentro.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Lucas Gava">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="Lucas Gava">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://lucasgava.com/og-v3.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lucasgava.com/og-v3.png">
+  <link rel="alternate" type="application/rss+xml" title="Lucas Gava - Pensamentos" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=18">
+  <link rel="stylesheet" href="/thoughts.css?v=5">
+  <link rel="icon" href="/icon.png" type="image/x-icon">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";var g=localStorage.getItem("lang");if(g){document.documentElement.dataset.lang=g;document.documentElement.lang={pt:"pt-BR",en:"en",es:"es",zh:"zh-CN"}[g]||"pt-BR"}}catch(e){}</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://lucasgava.com/thoughts/claude-dentro-do-obsidian#post","mainEntityOfPage":"https://lucasgava.com/thoughts/claude-dentro-do-obsidian","headline":"Claude dentro do Obsidian, e o que isso muda nas suas anotações","description":"Ligar um agente de IA ao seu vault é fácil. A pergunta que importa é o que você deixa ele fazer lá dentro.","inLanguage":"pt-BR","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://lucasgava.com/og-v3.png","author":{"@id":"https://lucasgava.com/#person"},"publisher":{"@id":"https://lucasgava.com/#person"},"keywords":"Ferramentas","articleBody":"Quem usa o Obsidian conhece a promessa do segundo cérebro: anotações em arquivos Markdown, ligadas por links, que deveriam virar um mapa do que você sabe. Na prática, a maioria dos vaults vira um depósito. A gente anota, não relê, e o mapa nunca aparece. Em 2026, ligar um agente de IA a esse depósito virou moda. A ideia é simples: se as anotações são só arquivos de texto numa pasta, um agente consegue ler tudo, achar conexões, resumir, organizar e escrever de volta. Kenneth Reitz descreveu a experiência num ensaio de março de 2026 cujo título resume o entusiasmo: “um segundo cérebro que pensa de volta”. Como a conexão funciona hoje Existem dois caminhos principais. O primeiro é rodar o Claude Code direto na pasta do vault. Ele lê e escreve os arquivos Markdown como faria num repositório de código, e um arquivo CLAUDE.md na raiz explica as regras da casa: a estrutura de pastas, o formato das notas e o que ele pode ou não mexer. O segundo caminho é o MCP , o protocolo que conecta aplicativos de IA a ferramentas externas (assunto de outro texto aqui no blog). Aparece um detalhe curioso: o Obsidian lançou uma linha de comando oficial na versão 1.12, em fevereiro de 2026, mas, até onde consegui confirmar, não tem servidor MCP próprio. O que conecta o vault a um agente vem da comunidade, e isso tem consequência. O MCP Tools, um dos plugins mais conhecidos, foi arquivado, e quem dependia dele precisou migrar. Já o plugin Local REST API passou a ter um servidor MCP embutido a partir da versão 4.0, com ferramentas que incluem apagar notas e executar comandos. Essa última informação merece uma pausa. O problema de dar a chave da casa Um vault costuma guardar o que a pessoa tem de mais pessoal e mais estratégico: ideias de projeto, anotações de reunião, rascunhos, às vezes dados de clientes. Dar a um agente permissão para ler tudo isso já é uma decisão. Dar permissão para apagar e executar comandos é outra. E existe um risco menos óbvio. Muita gente usa o Obsidian para guardar trechos de páginas da web, e-mails e documentos de terceiros. Um agente que lê esse conteúdo pode encontrar ali instruções escondidas, o mesmo tipo de injeção de prompt que já afetou agentes de programação em repositórios públicos. O texto que você salvou para ler depois pode virar uma ordem para o agente. Um jeito sensato de começar Nada disso é motivo para não usar. É motivo para usar com algumas regras: Comece só com leitura. Deixe o agente buscar, resumir e sugerir conexões antes de deixar que ele escreva. Dê a ele uma pasta própria. Tudo o que o agente cria vai para uma pasta separada, e você decide o que promove para o resto do vault. Versione o vault. Um repositório Git na pasta permite ver exatamente o que mudou e voltar atrás. Não guarde segredos lá. Senhas, chaves e dados sensíveis de terceiros não deveriam estar em anotações, com ou sem agente. Escreva o CLAUDE.md com cuidado. Ele é o contrato entre você e o agente. Quanto mais claro, menos surpresa. O uso que mais vale a pena O melhor uso que eu enxergo não é o agente escrever notas por você. É ele ajudar a registrar o porquê das coisas: por que você tomou uma decisão num projeto, quais alternativas descartou, o que aprendeu com um erro. Esse tipo de registro é exatamente o que falta na maioria dos times e dos projetos pessoais, e é o que a pesquisadora Margaret-Anne Storey chama de dívida de intenção . Um agente que pergunta “por que você fez assim?” e guarda a resposta num lugar que você controla pode ser mais útil do que um agente que escreve muito. Nota de honestidade O ecossistema de integrações do Obsidian com IA muda rápido, e boa parte do que se sabe sobre plugins vem de comparativos e páginas da comunidade, sem auditoria independente. Plugins são mantidos por voluntários e podem ser abandonados, como aconteceu com o MCP Tools; o Local REST API, por exemplo, já passou da versão 5. Eu não cito aqui o número exato de servidores nem de ferramentas, porque não consegui confirmá-los. Antes de instalar qualquer servidor MCP, vale ler o que ele pede de permissão.","isPartOf":{"@id":"https://lucasgava.com/thoughts/#blog"},"workTranslation":[{"@type":"BlogPosting","inLanguage":"en","headline":"Claude inside Obsidian, and what it changes in your notes"},{"@type":"BlogPosting","inLanguage":"es","headline":"Claude dentro de Obsidian y lo que cambia en tus notas"},{"@type":"BlogPosting","inLanguage":"zh-CN","headline":"在 Obsidian 里用 Claude，以及它对你笔记的改变"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lucas Gava","item":"https://lucasgava.com/"},{"@type":"ListItem","position":2,"name":"Pensamentos","item":"https://lucasgava.com/thoughts/"},{"@type":"ListItem","position":3,"name":"Claude dentro do Obsidian, e o que isso muda nas suas anotações","item":"https://lucasgava.com/thoughts/claude-dentro-do-obsidian"}]}]}
+  </script>
+</head>
+
+<body>
+  <main class="t-main">
+    <article class="layout t-wrap">
+      <div class="post-col">
+        <div class="t-nav"><a href="/thoughts/"><span data-l="pt">Pensamentos</span><span data-l="en">Thoughts</span><span data-l="es">Pensamientos</span><span data-l="zh">想法</span></a><a href="/thoughts/interface-para-agentes" rel="prev"><span data-l="pt">Mais antigo</span><span data-l="en">Older</span><span data-l="es">Más antiguo</span><span data-l="zh">较旧</span></a></div>
+        <h1 class="post-title"><span data-l="pt">Claude dentro do Obsidian, e o que isso muda nas suas anotações</span><span data-l="en">Claude inside Obsidian, and what it changes in your notes</span><span data-l="es">Claude dentro de Obsidian y lo que cambia en tus notas</span><span data-l="zh">在 Obsidian 里用 Claude，以及它对你笔记的改变</span></h1>
+      </div>
+      <div class="post-cover"><div class="img art" role="img" aria-label="Claude dentro do Obsidian, e o que isso muda nas suas anotações"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="soft" d="M90 104L176 72M176 72L282 104M282 104L330 206M90 104L96 236M96 236L186 318M186 318L300 316M96 236L62 330M330 206L300 316"/><path class="soft" d="M226 178L272 120"/><path class="flow" d="M226 178L272 120"/><path class="soft" d="M170 214L112 232"/><path class="flow" style="animation-delay:-0.5s" d="M170 214L112 232"/><path class="soft" d="M200 238L190 296"/><path class="flow" style="animation-delay:-1s" d="M200 238L190 296"/><circle class="fill" cx="90" cy="104" r="14"/><circle class="fill" cx="176" cy="72" r="18"/><circle class="fill" cx="282" cy="104" r="16"/><circle class="fill" cx="330" cy="206" r="14"/><circle class="fill" cx="96" cy="236" r="18"/><circle class="fill" cx="186" cy="318" r="14"/><circle class="fill" cx="62" cy="330" r="11"/><circle class="solid pulse" cx="176" cy="72" r="5"/><path d="M290.0 304.0v-8.0a10.0 10.0 0 0 1 20.0 0v8.0"/><rect class="fill" x="283.0" y="304.0" width="34.0" height="28.0" rx="5.0"/><circle class="solid" cx="300" cy="318.0" r="3.5"/><polygon class="fill" points="200.0,162.0 234.0,218.0 166.0,218.0"/><circle class="solid pulse" cx="200.0" cy="199.0" r="5.0"/></svg></div></div>
+      <div class="post-col prose" data-l="pt" lang="pt-BR"><p>Quem usa o Obsidian conhece a promessa do segundo cérebro: anotações em arquivos Markdown, ligadas por links, que deveriam virar um mapa do que você sabe. Na prática, a maioria dos vaults vira um depósito. A gente anota, não relê, e o mapa nunca aparece.</p><figure class="fig"><div class="fig-box art"><svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="fill" x="44" y="70" width="78" height="56" rx="8"/><rect class="fill" x="52" y="78" width="78" height="56" rx="8"/><rect class="fill" x="60" y="86" width="78" height="56" rx="8"/><path class="soft" d="M70 106h40M70 120h28" transform="translate(16 16)"/><path class="soft" d="M160 130H196"/><path class="flow" d="M160 130H196"/><polygon class="fill" points="250,100 284,156 216,156"/><circle class="solid pulse" cx="250" cy="134" r="5"/><path class="soft" d="M296 130H336"/><path class="flow" style="animation-delay:-.6s" d="M296 130H336"/><rect class="soft" x="342" y="92" width="96" height="76" rx="10" stroke-dasharray="5 6"/><path class="soft" d="M362 120h56M362 138h38"/><path class="soft" d="M444 130H492"/><path class="flow" style="animation-delay:-1s" d="M444 130H492"/><circle class="fill" cx="540" cy="130" r="30"/><circle class="solid" cx="540" cy="130" r="6"/><circle class="solid pop" cx="574" cy="98" r="15"/><path class="cut draw" pathLength="1" d="M567 98l5 5 9-10" stroke-width="3"/></svg></div><figcaption>Um jeito sensato de começar: o agente lê o vault, escreve só na pasta dele, e você decide o que entra nas suas anotações.</figcaption></figure>
+<p>Em 2026, ligar um agente de IA a esse depósito virou moda. A ideia é simples: se as anotações são só arquivos de texto numa pasta, um agente consegue ler tudo, achar conexões, resumir, organizar e escrever de volta. Kenneth Reitz descreveu a experiência num ensaio de março de 2026 cujo título resume o entusiasmo: “um segundo cérebro que pensa de volta”.</p>
+<h3>Como a conexão funciona hoje</h3>
+<p>Existem dois caminhos principais. O primeiro é rodar o <strong>Claude Code</strong> direto na pasta do vault. Ele lê e escreve os arquivos Markdown como faria num repositório de código, e um arquivo <code>CLAUDE.md</code> na raiz explica as regras da casa: a estrutura de pastas, o formato das notas e o que ele pode ou não mexer.</p>
+<p>O segundo caminho é o <strong>MCP</strong>, o protocolo que conecta aplicativos de IA a ferramentas externas (assunto de outro texto aqui no blog). Aparece um detalhe curioso: o Obsidian lançou uma linha de comando oficial na versão 1.12, em fevereiro de 2026, mas, até onde consegui confirmar, não tem servidor MCP próprio. O que conecta o vault a um agente vem da comunidade, e isso tem consequência. O MCP Tools, um dos plugins mais conhecidos, foi arquivado, e quem dependia dele precisou migrar. Já o plugin Local REST API passou a ter um servidor MCP embutido a partir da versão 4.0, com ferramentas que incluem apagar notas e executar comandos.</p>
+<p>Essa última informação merece uma pausa.</p>
+<h3>O problema de dar a chave da casa</h3>
+<p>Um vault costuma guardar o que a pessoa tem de mais pessoal e mais estratégico: ideias de projeto, anotações de reunião, rascunhos, às vezes dados de clientes. Dar a um agente permissão para ler tudo isso já é uma decisão. Dar permissão para apagar e executar comandos é outra.</p>
+<p>E existe um risco menos óbvio. Muita gente usa o Obsidian para guardar trechos de páginas da web, e-mails e documentos de terceiros. Um agente que lê esse conteúdo pode encontrar ali instruções escondidas, o mesmo tipo de injeção de prompt que já afetou agentes de programação em repositórios públicos. O texto que você salvou para ler depois pode virar uma ordem para o agente.</p>
+<h3>Um jeito sensato de começar</h3>
+<p>Nada disso é motivo para não usar. É motivo para usar com algumas regras:</p>
+<ul>
+<li><strong>Comece só com leitura.</strong> Deixe o agente buscar, resumir e sugerir conexões antes de deixar que ele escreva.</li>
+<li><strong>Dê a ele uma pasta própria.</strong> Tudo o que o agente cria vai para uma pasta separada, e você decide o que promove para o resto do vault.</li>
+<li><strong>Versione o vault.</strong> Um repositório Git na pasta permite ver exatamente o que mudou e voltar atrás.</li>
+<li><strong>Não guarde segredos lá.</strong> Senhas, chaves e dados sensíveis de terceiros não deveriam estar em anotações, com ou sem agente.</li>
+<li><strong>Escreva o <code>CLAUDE.md</code> com cuidado.</strong> Ele é o contrato entre você e o agente. Quanto mais claro, menos surpresa.</li>
+</ul>
+<h3>O uso que mais vale a pena</h3>
+<p>O melhor uso que eu enxergo não é o agente escrever notas por você. É ele ajudar a registrar o <em>porquê</em> das coisas: por que você tomou uma decisão num projeto, quais alternativas descartou, o que aprendeu com um erro. Esse tipo de registro é exatamente o que falta na maioria dos times e dos projetos pessoais, e é o que a pesquisadora Margaret-Anne Storey chama de <strong>dívida de intenção</strong>. Um agente que pergunta “por que você fez assim?” e guarda a resposta num lugar que você controla pode ser mais útil do que um agente que escreve muito.</p>
+<h3>Nota de honestidade</h3>
+<p>O ecossistema de integrações do Obsidian com IA muda rápido, e boa parte do que se sabe sobre plugins vem de comparativos e páginas da comunidade, sem auditoria independente. Plugins são mantidos por voluntários e podem ser abandonados, como aconteceu com o MCP Tools; o Local REST API, por exemplo, já passou da versão 5. Eu não cito aqui o número exato de servidores nem de ferramentas, porque não consegui confirmá-los. Antes de instalar qualquer servidor MCP, vale ler o que ele pede de permissão.</p><blockquote><span>Ligar o Claude ao Obsidian é uma das coisas mais úteis que dá para fazer com IA hoje, desde que você trate o agente como um assistente com acesso limitado, e não como alguém com a chave da casa. Anotação é patrimônio. Vale proteger como tal.</span></blockquote></div>
+      <div class="post-col prose" data-l="en" lang="en"><p>Anyone who uses Obsidian knows the promise of the second brain: notes in Markdown files, tied together by links, that should become a map of what you know. In practice, most vaults become a warehouse. We write things down, never reread them, and the map never shows up.</p><figure class="fig"><div class="fig-box art"><svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="fill" x="44" y="70" width="78" height="56" rx="8"/><rect class="fill" x="52" y="78" width="78" height="56" rx="8"/><rect class="fill" x="60" y="86" width="78" height="56" rx="8"/><path class="soft" d="M70 106h40M70 120h28" transform="translate(16 16)"/><path class="soft" d="M160 130H196"/><path class="flow" d="M160 130H196"/><polygon class="fill" points="250,100 284,156 216,156"/><circle class="solid pulse" cx="250" cy="134" r="5"/><path class="soft" d="M296 130H336"/><path class="flow" style="animation-delay:-.6s" d="M296 130H336"/><rect class="soft" x="342" y="92" width="96" height="76" rx="10" stroke-dasharray="5 6"/><path class="soft" d="M362 120h56M362 138h38"/><path class="soft" d="M444 130H492"/><path class="flow" style="animation-delay:-1s" d="M444 130H492"/><circle class="fill" cx="540" cy="130" r="30"/><circle class="solid" cx="540" cy="130" r="6"/><circle class="solid pop" cx="574" cy="98" r="15"/><path class="cut draw" pathLength="1" d="M567 98l5 5 9-10" stroke-width="3"/></svg></div><figcaption>A sensible way to start: the agent reads the vault, writes only in its own folder, and you decide what goes into your notes.</figcaption></figure>
+<p>In 2026, connecting an AI agent to that warehouse became a trend. The idea is simple: if notes are just text files in a folder, an agent can read everything, find connections, summarize, organize and write back. Kenneth Reitz described the experience in a March 2026 essay whose title captures the enthusiasm: “a second brain that thinks back”.</p>
+<h3>How the connection works today</h3>
+<p>There are two main paths. The first is to run <strong>Claude Code</strong> directly in the vault folder. It reads and writes the Markdown files the way it would in a code repository, and a <code>CLAUDE.md</code> file at the root explains the house rules: the folder structure, the note format and what it may or may not touch.</p>
+<p>The second path is <strong>MCP</strong>, the protocol that connects AI apps to external tools (the subject of another post on this blog). A curious detail: Obsidian released an official command line in version 1.12, in February 2026, but as far as I could confirm it has no MCP server of its own. What connects the vault to an agent comes from the community, and that has consequences. MCP Tools, one of the best-known plugins, was archived, and people who depended on it had to migrate. The Local REST API plugin gained a built-in MCP server from version 4.0, with tools that include deleting notes and running commands.</p>
+<p>That last piece of information deserves a pause.</p>
+<h3>The problem with handing over the house keys</h3>
+<p>A vault usually holds the most personal and strategic things a person has: project ideas, meeting notes, drafts, sometimes client data. Giving an agent permission to read all of that is already a decision. Giving it permission to delete and run commands is another.</p>
+<p>And there is a less obvious risk. Many people use Obsidian to keep clippings of web pages, emails and third-party documents. An agent reading that content may find hidden instructions in it, the same kind of prompt injection that has already affected coding agents in public repositories. The text you saved to read later can become an order to the agent.</p>
+<h3>A sensible way to start</h3>
+<p>None of this is a reason not to use it. It is a reason to use it with a few rules:</p>
+<ul>
+<li><strong>Start read-only.</strong> Let the agent search, summarize and suggest connections before letting it write.</li>
+<li><strong>Give it its own folder.</strong> Everything the agent creates goes to a separate folder, and you decide what to promote to the rest of the vault.</li>
+<li><strong>Version the vault.</strong> A Git repository in the folder lets you see exactly what changed and roll back.</li>
+<li><strong>Do not keep secrets there.</strong> Passwords, keys and third parties' sensitive data should not be in notes, with or without an agent.</li>
+<li><strong>Write <code>CLAUDE.md</code> carefully.</strong> It is the contract between you and the agent. The clearer it is, the fewer surprises.</li>
+</ul>
+<h3>The use that is worth the most</h3>
+<p>The best use I can see is not the agent writing notes for you. It is the agent helping record the <em>why</em> of things: why you made a decision on a project, which alternatives you discarded, what you learned from a mistake. That kind of record is exactly what most teams and personal projects lack, and it is what researcher Margaret-Anne Storey calls <strong>intent debt</strong>. An agent that asks “why did you do it this way?” and stores the answer somewhere you control can be more useful than an agent that writes a lot.</p>
+<h3>A note on honesty</h3>
+<p>The ecosystem of Obsidian AI integrations changes fast, and much of what is known about plugins comes from comparisons and community pages, without independent audit. Plugins are maintained by volunteers and can be abandoned, as happened with MCP Tools; Local REST API, for instance, is already past version 5. I do not cite the exact number of servers or tools here because I could not confirm them. Before installing any MCP server, read what permissions it asks for.</p><blockquote><span>Connecting Claude to Obsidian is one of the most useful things you can do with AI today, as long as you treat the agent as an assistant with limited access, not someone holding the keys to the house. Notes are an asset. They deserve to be protected as one.</span></blockquote></div>
+      <div class="post-col prose" data-l="es" lang="es"><p>Quien usa Obsidian conoce la promesa del segundo cerebro: notas en archivos Markdown, unidas por enlaces, que deberían convertirse en un mapa de lo que sabes. En la práctica, la mayoría de los vaults acaban siendo un depósito. Anotamos, no releemos y el mapa nunca aparece.</p><figure class="fig"><div class="fig-box art"><svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="fill" x="44" y="70" width="78" height="56" rx="8"/><rect class="fill" x="52" y="78" width="78" height="56" rx="8"/><rect class="fill" x="60" y="86" width="78" height="56" rx="8"/><path class="soft" d="M70 106h40M70 120h28" transform="translate(16 16)"/><path class="soft" d="M160 130H196"/><path class="flow" d="M160 130H196"/><polygon class="fill" points="250,100 284,156 216,156"/><circle class="solid pulse" cx="250" cy="134" r="5"/><path class="soft" d="M296 130H336"/><path class="flow" style="animation-delay:-.6s" d="M296 130H336"/><rect class="soft" x="342" y="92" width="96" height="76" rx="10" stroke-dasharray="5 6"/><path class="soft" d="M362 120h56M362 138h38"/><path class="soft" d="M444 130H492"/><path class="flow" style="animation-delay:-1s" d="M444 130H492"/><circle class="fill" cx="540" cy="130" r="30"/><circle class="solid" cx="540" cy="130" r="6"/><circle class="solid pop" cx="574" cy="98" r="15"/><path class="cut draw" pathLength="1" d="M567 98l5 5 9-10" stroke-width="3"/></svg></div><figcaption>Una forma sensata de empezar: el agente lee el vault, escribe solo en su propia carpeta y tú decides qué entra en tus notas.</figcaption></figure>
+<p>En 2026, conectar un agente de IA a ese depósito se volvió moda. La idea es simple: si las notas son solo archivos de texto en una carpeta, un agente puede leerlo todo, encontrar conexiones, resumir, organizar y volver a escribir. Kenneth Reitz describió la experiencia en un ensayo de marzo de 2026 cuyo título resume el entusiasmo: “un segundo cerebro que piensa de vuelta”.</p>
+<h3>Cómo funciona la conexión hoy</h3>
+<p>Hay dos caminos principales. El primero es ejecutar <strong>Claude Code</strong> directamente en la carpeta del vault. Lee y escribe los archivos Markdown como lo haría en un repositorio de código, y un archivo <code>CLAUDE.md</code> en la raíz explica las reglas de la casa: la estructura de carpetas, el formato de las notas y lo que puede o no tocar.</p>
+<p>El segundo camino es <strong>MCP</strong>, el protocolo que conecta aplicaciones de IA con herramientas externas (tema de otro texto de este blog). Hay un detalle curioso: Obsidian lanzó una línea de comandos oficial en la versión 1.12, en febrero de 2026, pero, hasta donde pude confirmar, no tiene servidor MCP propio. Lo que conecta el vault con un agente viene de la comunidad, y eso tiene consecuencias. MCP Tools, uno de los plugins más conocidos, fue archivado, y quien dependía de él tuvo que migrar. El plugin Local REST API pasó a tener un servidor MCP integrado desde la versión 4.0, con herramientas que incluyen borrar notas y ejecutar comandos.</p>
+<p>Esa última información merece una pausa.</p>
+<h3>El problema de entregar la llave de la casa</h3>
+<p>Un vault suele guardar lo más personal y estratégico que tiene una persona: ideas de proyectos, notas de reuniones, borradores, a veces datos de clientes. Dar a un agente permiso para leer todo eso ya es una decisión. Darle permiso para borrar y ejecutar comandos es otra.</p>
+<p>Y existe un riesgo menos obvio. Mucha gente usa Obsidian para guardar fragmentos de páginas web, correos y documentos de terceros. Un agente que lee ese contenido puede encontrar instrucciones ocultas, el mismo tipo de inyección de prompt que ya afectó a agentes de programación en repositorios públicos. El texto que guardaste para leer después puede convertirse en una orden para el agente.</p>
+<h3>Una forma sensata de empezar</h3>
+<p>Nada de esto es motivo para no usarlo. Es motivo para usarlo con algunas reglas:</p>
+<ul>
+<li><strong>Empieza solo con lectura.</strong> Deja que el agente busque, resuma y sugiera conexiones antes de dejarle escribir.</li>
+<li><strong>Dale una carpeta propia.</strong> Todo lo que el agente crea va a una carpeta aparte, y tú decides qué pasas al resto del vault.</li>
+<li><strong>Versiona el vault.</strong> Un repositorio Git en la carpeta permite ver exactamente qué cambió y volver atrás.</li>
+<li><strong>No guardes secretos allí.</strong> Contraseñas, claves y datos sensibles de terceros no deberían estar en notas, con o sin agente.</li>
+<li><strong>Escribe el <code>CLAUDE.md</code> con cuidado.</strong> Es el contrato entre tú y el agente. Cuanto más claro, menos sorpresas.</li>
+</ul>
+<h3>El uso que más vale la pena</h3>
+<p>El mejor uso que veo no es que el agente escriba notas por ti. Es que ayude a registrar el <em>porqué</em> de las cosas: por qué tomaste una decisión en un proyecto, qué alternativas descartaste, qué aprendiste de un error. Ese tipo de registro es justo lo que falta en la mayoría de los equipos y proyectos personales, y es lo que la investigadora Margaret-Anne Storey llama <strong>deuda de intención</strong>. Un agente que pregunta “¿por qué lo hiciste así?” y guarda la respuesta en un lugar que controlas puede ser más útil que uno que escribe mucho.</p>
+<h3>Nota de honestidad</h3>
+<p>El ecosistema de integraciones de Obsidian con IA cambia rápido, y buena parte de lo que se sabe sobre plugins viene de comparativas y páginas de la comunidad, sin auditoría independiente. Los plugins los mantienen voluntarios y pueden abandonarse, como ocurrió con MCP Tools; Local REST API, por ejemplo, ya pasó de la versión 5. No cito aquí el número exacto de servidores ni de herramientas porque no pude confirmarlos. Antes de instalar cualquier servidor MCP, conviene leer qué permisos pide.</p><blockquote><span>Conectar Claude a Obsidian es una de las cosas más útiles que se pueden hacer hoy con IA, siempre que trates al agente como un asistente con acceso limitado y no como alguien con la llave de la casa. Las notas son patrimonio. Conviene protegerlas como tal.</span></blockquote></div>
+      <div class="post-col prose" data-l="zh" lang="zh-CN"><p>用过 Obsidian 的人都知道“第二大脑”的承诺：用链接串起来的 Markdown 笔记，本应成为你所知内容的地图。实际上，大多数笔记库只是个仓库。我们记下来，却不再回看，地图也就从未出现。</p><figure class="fig"><div class="fig-box art"><svg viewBox="0 0 640 230" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="fill" x="44" y="70" width="78" height="56" rx="8"/><rect class="fill" x="52" y="78" width="78" height="56" rx="8"/><rect class="fill" x="60" y="86" width="78" height="56" rx="8"/><path class="soft" d="M70 106h40M70 120h28" transform="translate(16 16)"/><path class="soft" d="M160 130H196"/><path class="flow" d="M160 130H196"/><polygon class="fill" points="250,100 284,156 216,156"/><circle class="solid pulse" cx="250" cy="134" r="5"/><path class="soft" d="M296 130H336"/><path class="flow" style="animation-delay:-.6s" d="M296 130H336"/><rect class="soft" x="342" y="92" width="96" height="76" rx="10" stroke-dasharray="5 6"/><path class="soft" d="M362 120h56M362 138h38"/><path class="soft" d="M444 130H492"/><path class="flow" style="animation-delay:-1s" d="M444 130H492"/><circle class="fill" cx="540" cy="130" r="30"/><circle class="solid" cx="540" cy="130" r="6"/><circle class="solid pop" cx="574" cy="98" r="15"/><path class="cut draw" pathLength="1" d="M567 98l5 5 9-10" stroke-width="3"/></svg></div><figcaption>稳妥的起步方式：智能体读取笔记库，只在它自己的文件夹里写入，由你决定哪些内容进入你的笔记。</figcaption></figure>
+<p>2026 年，把 AI 智能体接到这个仓库上成了潮流。想法很简单：既然笔记只是文件夹里的文本文件，智能体就能读取全部内容、发现关联、做摘要、整理，并写回去。Kenneth Reitz 在 2026 年 3 月的一篇文章里描述了这种体验，标题概括了那份热情：“会反过来思考的第二大脑”。</p>
+<h3>现在的连接方式</h3>
+<p>主要有两条路。第一条是直接在笔记库文件夹里运行 <strong>Claude Code</strong>。它像处理代码仓库一样读写 Markdown 文件，根目录的 <code>CLAUDE.md</code> 文件则说明规矩：文件夹结构、笔记格式，以及哪些能动、哪些不能动。</p>
+<p>第二条是 <strong>MCP</strong>，即把 AI 应用连接到外部工具的协议（本博客另有文章专门讲）。有个有趣的细节：Obsidian 在 2026 年 2 月的 1.12 版本推出了官方命令行，但据我能确认的，它没有自己的 MCP 服务器。把笔记库连到智能体的东西都来自社区，这会带来后果。最知名的插件之一 MCP Tools 已被归档，依赖它的人只能迁移。而 Local REST API 插件从 4.0 版本起内置了 MCP 服务器，其工具包括删除笔记和执行命令。</p>
+<p>最后这一点值得停下来想一想。</p>
+<h3>把家门钥匙交出去的问题</h3>
+<p>笔记库通常存放着一个人最私人、最有战略价值的东西：项目想法、会议记录、草稿，有时还有客户数据。允许智能体读取这一切本身就是一个决定；允许它删除和执行命令，则是另一个决定。</p>
+<p>还有一个不那么明显的风险。很多人用 Obsidian 保存网页摘录、邮件和第三方文档。读取这些内容的智能体可能会发现其中隐藏的指令，这与已经影响过公开仓库中编程智能体的提示注入是同一类问题。你存下来准备以后看的文字，可能变成给智能体的命令。</p>
+<h3>稳妥的起步方式</h3>
+<p>这些都不是不用的理由，而是带着一些规矩去用的理由：</p>
+<ul>
+<li><strong>先只读。</strong>先让智能体搜索、总结、建议关联，再考虑让它写入。</li>
+<li><strong>给它专属文件夹。</strong>智能体创建的一切都放进单独的文件夹，由你决定把什么提升到笔记库的其余部分。</li>
+<li><strong>给笔记库做版本管理。</strong>文件夹里的 Git 仓库能让你看清改了什么，并随时回退。</li>
+<li><strong>不要在里面存机密。</strong>密码、密钥和第三方敏感数据不该放在笔记里，无论有没有智能体。</li>
+<li><strong>认真写 <code>CLAUDE.md</code>。</strong>它是你和智能体之间的契约，写得越清楚，意外越少。</li>
+</ul>
+<h3>最值得的用法</h3>
+<p>我看到的最佳用法，不是让智能体替你写笔记，而是帮你记录事情的<em>原因</em>：你为什么在项目里做了某个决定、放弃了哪些方案、从错误中学到了什么。大多数团队和个人项目恰恰缺少这类记录，也就是研究者 Margaret-Anne Storey 所说的<strong>意图债务</strong>。一个会问“你为什么这样做？”并把答案存在你能掌控之处的智能体，可能比一个写很多的智能体更有用。</p>
+<h3>诚实说明</h3>
+<p>Obsidian 与 AI 的集成生态变化很快，关于插件的许多信息来自对比文章和社区页面，没有独立审计。插件由志愿者维护，可能被放弃，MCP Tools 就是例子；比如 Local REST API 已经超过 5 版本。我没有在此引用服务器和工具的确切数量，因为无法确认。安装任何 MCP 服务器之前，请先看看它要求哪些权限。</p><blockquote><span>把 Claude 接入 Obsidian 是当下用 AI 能做的最有用的事之一，前提是把智能体当作权限有限的助手，而不是握着家门钥匙的人。笔记是资产，值得像对待资产一样保护。</span></blockquote></div>
+      <div class="post-col">
+        <details class="t-sources"><summary><span data-l="pt">Referências</span><span data-l="en">References</span><span data-l="es">Referencias</span><span data-l="zh">参考资料</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="https://kennethreitz.org/essays/2026-03-06-obsidian_vaults_and_claude_code" target="_blank" rel="noopener noreferrer">Reitz: Obsidian Vaults &amp; Claude Code, A Second Brain That Thinks Back</a> (06/03/2026)</li><li><a href="https://obsidian.md/help/cli" target="_blank" rel="noopener noreferrer">Obsidian: Help, command line interface (CLI)</a></li><li><a href="https://obsidian.md/changelog/2026-02-27-desktop-v1.12.4/" target="_blank" rel="noopener noreferrer">Obsidian: changelog desktop v1.12.4</a> (27/02/2026)</li><li><a href="https://github.com/coddingtonbear/obsidian-local-rest-api" target="_blank" rel="noopener noreferrer">GitHub: coddingtonbear/obsidian-local-rest-api</a></li><li><a href="https://github.com/jacksteamdev/obsidian-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub: jacksteamdev/obsidian-mcp-tools (projeto arquivado)</a></li><li><a href="https://www.i-scoop.eu/obsidian-mcp-connectors/" target="_blank" rel="noopener noreferrer">i-SCOOP: Obsidian MCP connectors</a></li><li><a href="https://arxiv.org/abs/2603.22106" target="_blank" rel="noopener noreferrer">Storey: From Technical Debt to Cognitive and Intent Debt (arXiv 2603.22106)</a></li></ul></details>
+        <div class="byline"><span class="who">Lucas Gava</span><time class="when" datetime="2026-12-04"><span data-l="pt">4 de dezembro de 2026</span><span data-l="en">December 4, 2026</span><span data-l="es">4 de diciembre de 2026</span><span data-l="zh">2026年12月4日</span> &middot; <span data-l="pt">Ferramentas</span><span data-l="en">Tools</span><span data-l="es">Herramientas</span><span data-l="zh">工具</span></time><button type="button" class="t-copy" id="copy-link" data-ok-pt="Link copiado" data-ok-en="Link copied" data-ok-es="Enlace copiado" data-ok-zh="已复制"><span data-l="pt">Copiar link</span><span data-l="en">Copy link</span><span data-l="es">Copiar enlace</span><span data-l="zh">复制链接</span></button></div>
+        <nav class="t-pager" aria-label="Posts"><a href="/thoughts/interface-para-agentes" rel="prev"><span data-l="pt">Mais antigo: Interface para agentes: quando a IA faz o trabalho, a tela vira o lugar de confiar</span><span data-l="en">Older: Interfaces for agents: when AI does the work, the screen becomes the place to trust</span><span data-l="es">Más antiguo: Interfaz para agentes: cuando la IA hace el trabajo, la pantalla pasa a ser el lugar de confiar</span><span data-l="zh">较旧: 智能体的界面：当 AI 做事时，屏幕成为建立信任的地方</span></a></nav>
+      </div>
+    </article>
+  </main>
+
+  <div class="lang-select-wrapper">
+    <select class="lang-select" id="lang-switcher">
+      <option value="pt">português</option>
+      <option value="en">english</option>
+      <option value="es">español</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+
+  <script>
+    var HL = { pt: "pt-BR", en: "en", es: "es", zh: "zh-CN" };
+    var sw = document.getElementById("lang-switcher");
+    var saved = "pt"; try { saved = localStorage.getItem("lang") || "pt"; } catch (e) {}
+    function apply(l) { document.documentElement.dataset.lang = l; document.documentElement.lang = HL[l] || "pt-BR"; }
+    sw.value = saved; apply(saved);
+    sw.addEventListener("change", function () { try { localStorage.setItem("lang", sw.value); } catch (e) {} apply(sw.value); });
+    document.querySelectorAll("details.t-sources").forEach(function (d) {
+      var sm = d.querySelector("summary"), ul = d.querySelector("ul"), run = null;
+      var EASE = "cubic-bezier(.215,.61,.355,1)";
+      sm.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.open = !d.open; return; }
+        if (run) run.cancel();
+        if (!d.open) {
+          d.open = true;
+          var h = ul.offsetHeight;
+          run = ul.animate([{ height: "0px", marginTop: "0px", opacity: 0 }, { height: h + "px", marginTop: "12px", opacity: 1 }], { duration: 320, easing: EASE });
+          run.onfinish = function () { run = null; };
+        } else {
+          d.classList.add("closing");
+          var h2 = ul.offsetHeight;
+          run = ul.animate([{ height: h2 + "px", marginTop: "12px", opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 260, easing: EASE });
+          run.onfinish = function () { d.open = false; d.classList.remove("closing"); run = null; };
+          run.oncancel = function () { d.classList.remove("closing"); };
+        }
+      });
+    });
+    var cp = document.getElementById("copy-link");
+    if (cp) cp.addEventListener("click", function () {
+      var l = document.documentElement.dataset.lang || "pt";
+      var done = function () { var o = cp.innerHTML; cp.textContent = cp.getAttribute("data-ok-" + l) || "ok"; setTimeout(function () { cp.innerHTML = o; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href.split("#")[0]).then(done, done); else done();
+    });
+  </script>
+  <script src="/lang-select.js?v=2"></script>
+  <script src="/theme.js?v=3" defer></script>
+  <script src="/stack-hover.js?v=1" defer></script>
+</body>
+
+</html>

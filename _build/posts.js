@@ -271,5 +271,5 @@ const sas = {
   ]
 };
 
-fs.writeFileSync(path.join(__dirname, "posts.json"), JSON.stringify([require("./post-ifa.js"), mcp, sas], null, 2), "utf8");
+fs.writeFileSync(path.join(__dirname, "posts.json"), JSON.stringify([require("./post-obsidian.js"), require("./post-ifa.js"), mcp, sas], null, 2), "utf8");
 console.log("posts.json ok");
