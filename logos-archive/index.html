@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Logos Archive - Lucas Gava</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=18">
+  <link rel="stylesheet" href="/thoughts.css?v=11">
+  <link rel="icon" href="/icon.png">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+  <style>
+    main.t-main { width: min(960px, 100% - 48px); }
+    .la-head { display: flex; flex-direction: column; gap: 4px; }
+    .la-head h1 { font-size: inherit; font-weight: 500; }
+    .la-head p { color: var(--text-tertiary); }
+    .la-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .la-card { display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; }
+    .la-tile { aspect-ratio: 1; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--border-secondary); display: flex; align-items: center; justify-content: center; padding: 28px; transition: box-shadow var(--duration-snappy) ease; }
+    .la-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    @media (hover: hover) { .la-card:hover .la-tile { box-shadow: 0 0 0 1px var(--border-strong); } }
+    .la-name { color: var(--text-primary); }
+    .la-meta { color: var(--text-tertiary); margin-top: -8px; min-height: 20px; }
+    .la-view { position: fixed; inset: 0; background: color-mix(in oklab, var(--background-primary) 88%, transparent); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 32px; z-index: 50; }
+    .la-view[hidden] { display: none; }
+    .la-view .la-tile { width: min(560px, 100%); }
+    .la-view-in { display: flex; flex-direction: column; gap: 12px; align-items: center; width: min(560px, 100%); }
+  </style>
+</head>
+<body>
+  <main class="t-main">
+    <div class="layout">
+      <header class="la-head">
+        <h1>Logos Archive</h1>
+        <p id="la-count"></p>
+      </header>
+      <section class="la-grid" id="la-grid"></section>
+    </div>
+  </main>
+  <div class="la-view" id="la-view" hidden>
+    <div class="la-view-in"><div class="la-tile"><img id="la-big" alt=""></div><div class="la-name" id="la-big-name"></div></div>
+  </div>
+  <script src="/theme.js"></script>
+  <script>
+    fetch("logos.json?x=" + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
+      var g = document.getElementById("la-grid");
+      document.getElementById("la-count").textContent = list.length + (list.length === 1 ? " logo" : " logos");
+      list.forEach(function (l) {
+        var b = document.createElement("button");
+        b.className = "la-card"; b.type = "button";
+        var meta = [l.year, l.note].filter(Boolean).join(" · ");
+        b.innerHTML = '<div class="la-tile"><img loading="lazy" alt=""></div><div class="la-name"></div><div class="la-meta"></div>';
+        b.querySelector("img").src = l.file; b.querySelector("img").alt = l.name;
+        b.querySelector(".la-name").textContent = l.name;
+        b.querySelector(".la-meta").textContent = meta;
+        b.onclick = function () {
+          document.getElementById("la-big").src = l.file;
+          document.getElementById("la-big-name").textContent = l.name;
+          document.getElementById("la-view").hidden = false;
+        };
+        g.appendChild(b);
+      });
+    });
+    var v = document.getElementById("la-view");
+    v.onclick = function () { v.hidden = true; };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") v.hidden = true; });
+  </script>
+</body>
+</html>

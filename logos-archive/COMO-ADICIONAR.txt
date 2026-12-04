@@ -1,0 +1,3 @@
+1. Coloque o arquivo (svg ou png) na pasta logos/
+2. Acrescente uma linha em logos.json:
+   { "name": "Nome", "file": "logos/arquivo.svg", "year": "2022", "note": "cliente ou observacao" },

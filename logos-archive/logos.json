@@ -1,0 +1,9 @@
+[
+  { "name": "Disco e cone", "file": "logos/disco-cone.svg", "year": "", "note": "" },
+  { "name": "Nuwa", "file": "../nuwa/favicon.svg", "year": "", "note": "Fulfillment na China" },
+  { "name": "Origin", "file": "../origin/favicon.svg", "year": "", "note": "Comparador de zonas DNS" },
+  { "name": "Palettes", "file": "../palettes/favicon.svg", "year": "", "note": "Paletas de obras de arte" },
+  { "name": "Solen", "file": "../solen/logo.svg", "year": "", "note": "Ativos digitais" },
+  { "name": "Roots", "file": "../rota-de-custos/img/roots-favicon.svg", "year": "", "note": "Guia de viagens" },
+  { "name": "Norte", "file": "../norte/assets/favicon.svg", "year": "", "note": "" }
+]
