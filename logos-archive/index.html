@@ -11,51 +11,76 @@
   <link rel="icon" href="/icon.png">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <style>
-    main.t-main { width: min(960px, 100% - 48px); }
-    .la-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .la-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-    .la-card { display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; }
-    .la-tile { aspect-ratio: 1; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--border-secondary); display: flex; align-items: center; justify-content: center; padding: 28px; transition: box-shadow var(--duration-snappy) ease; }
-    .la-tile { position: relative; padding: 0; }
-    .la-tile img { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; }
-    @media (hover: hover) { .la-card:hover .la-tile { box-shadow: 0 0 0 1px var(--border-strong); } }
-    .la-name { color: var(--text-primary); }
-    .la-meta { color: var(--text-tertiary); margin-top: -8px; min-height: 20px; }
-    .la-view { position: fixed; inset: 0; background: color-mix(in oklab, var(--background-primary) 88%, transparent); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 32px; z-index: 50; }
+    main.t-main { width: min(640px, 100% - 48px); padding-bottom: 96px; }
+    .la-bg { display: inline-flex; gap: 4px; }
+    .la-bg button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; color: var(--text-tertiary); box-shadow: 0 0 0 1px var(--border-secondary); transition: background-color var(--duration-snappy) ease, color var(--duration-snappy) ease; }
+    .la-bg button[aria-pressed="true"] { color: var(--text-primary); background: var(--background-tertiary); }
+    .la-bg i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
+    .la-bg [data-bg="light"] i { background: #fff; }
+    .la-bg [data-bg="dark"] i { background: #0b0b0c; }
+    .la-grid { --tile: #fff; --ink: #0b0b0c; --ring: rgb(0 0 0 / .1); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .la-grid[data-bg="dark"], .la-view[data-bg="dark"] { --tile: #0b0b0c; --ink: #fff; --ring: rgb(255 255 255 / .14); }
+    .la-view { --tile: #fff; --ring: rgb(0 0 0 / .1); }
+    .la-card { display: block; cursor: pointer; border-radius: 12px; }
+    .la-tile { position: relative; aspect-ratio: 1; border-radius: 12px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--ring), 0 1px 2px rgb(0 0 0 / .04); transition: background-color .3s ease, box-shadow var(--duration-snappy) ease, transform var(--duration-snappy) var(--ease-out-cubic); }
+    .la-tile img { position: absolute; inset: 26%; width: 48%; height: 48%; object-fit: contain; transition: transform .35s var(--ease-out-cubic), filter .3s ease; }
+    img.mono { filter: brightness(0); }
+    [data-bg="dark"] img.mono { filter: brightness(0) invert(1); }
+    @media (hover: hover) { .la-card:hover .la-tile { box-shadow: inset 0 0 0 1px var(--ring), 0 10px 24px -12px rgb(0 0 0 / .35); transform: translateY(-2px); } .la-card:hover img { transform: scale(1.06); } }
+    .la-view { position: fixed; inset: 0; background: color-mix(in oklab, var(--background-primary) 88%, transparent); backdrop-filter: blur(8px); display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 24px; z-index: 50; }
     .la-view[hidden] { display: none; }
-    .la-view .la-tile { width: min(560px, 100%); }
-    .la-view-in { display: flex; flex-direction: column; gap: 12px; align-items: center; width: min(560px, 100%); }
+    .la-view .la-tile { width: min(420px, 100%); box-shadow: inset 0 0 0 1px var(--ring), 0 24px 48px -24px rgb(0 0 0 / .35); }
+    .la-view .la-tile img { inset: 22%; width: 56%; height: 56%; }
+    .la-actions { display: flex; gap: 8px; }
+    .la-actions a, .la-actions button { padding: 8px 14px; border-radius: 8px; box-shadow: 0 0 0 1px var(--border-secondary); transition: background-color var(--duration-snappy) ease; }
+    @media (hover: hover) { .la-actions a:hover, .la-actions button:hover { background: var(--background-tertiary); } }
+    @media (max-width: 520px) { .la-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
   <main class="t-main">
     <div class="layout">
-      <h1 class="la-sr">Logos Archive</h1>
-      <section class="la-grid" id="la-grid"></section>
+      <section class="section">
+        <div class="section-head"><h1 class="section-title">Logos</h1>
+          <div class="la-bg" role="group" aria-label="Fundo"><button type="button" data-bg="light" aria-pressed="true"><i></i>Claro</button><button type="button" data-bg="dark" aria-pressed="false"><i></i>Escuro</button></div>
+        </div>
+      <div class="la-grid" id="la-grid"></div>
+      </section>
     </div>
   </main>
   <div class="la-view" id="la-view" hidden>
-    <div class="la-view-in"><div class="la-tile"><img id="la-big" alt=""></div></div>
+    <div class="la-tile"><img id="la-big" alt=""></div>
+    <div class="la-actions"><a id="la-dl" download>Baixar</a><button type="button" id="la-close">Fechar</button></div>
   </div>
   <script src="/theme.js"></script>
   <script>
+    var grid = document.getElementById("la-grid"), view = document.getElementById("la-view"), big = document.getElementById("la-big");
+    function setBg(bg) {
+      grid.dataset.bg = bg; view.dataset.bg = bg;
+      document.querySelectorAll(".la-bg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.bg === bg)); });
+      try { localStorage.setItem("logos-bg", bg); } catch (e) {}
+    }
+    document.querySelectorAll(".la-bg button").forEach(function (b) { b.onclick = function () { setBg(b.dataset.bg); }; });
+    var saved = "light"; try { saved = localStorage.getItem("logos-bg") || "light"; } catch (e) {}
+    setBg(saved);
     fetch("logos.json?x=" + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
-      var g = document.getElementById("la-grid");
-            list.forEach(function (l) {
+      list.forEach(function (l) {
         var b = document.createElement("button");
-        b.className = "la-card"; b.type = "button";
-                b.innerHTML = '<div class="la-tile"><img loading="lazy" alt=""></div>';
-        b.querySelector("img").src = l.file; b.querySelector("img").alt = l.name;
+        b.className = "la-card"; b.type = "button"; b.setAttribute("aria-label", l.name);
+        b.innerHTML = '<div class="la-tile"><img loading="lazy" alt=""></div>';
+        var im = b.querySelector("img"); im.src = l.file; im.alt = l.name; if (l.mono) im.className = "mono";
         b.onclick = function () {
-          document.getElementById("la-big").src = l.file;
-          document.getElementById("la-view").hidden = false;
+          big.src = l.file; big.alt = l.name; big.className = l.mono ? "mono" : "";
+          document.getElementById("la-dl").href = l.file; document.getElementById("la-dl").setAttribute("download", l.file.split("/").pop());
+          view.hidden = false;
         };
-        g.appendChild(b);
+        grid.appendChild(b);
       });
     });
-    var v = document.getElementById("la-view");
-    v.onclick = function () { v.hidden = true; };
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") v.hidden = true; });
+    function closeView() { view.hidden = true; }
+    document.getElementById("la-close").onclick = closeView;
+    view.onclick = function (e) { if (e.target === view) closeView(); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeView(); });
   </script>
 </body>
 </html>
