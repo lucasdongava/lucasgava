@@ -60,16 +60,16 @@ module.exports = {
   ],
   tag: { pt: "Design e IA", en: "Design and AI", es: "Diseño e IA", zh: "设计与 AI" },
   title: {
-    pt: "Telas que se montam sozinhas: quando a IA desenha a interface na hora",
-    en: "Screens that build themselves: when AI designs the interface on the spot",
-    es: "Pantallas que se arman solas: cuando la IA diseña la interfaz en el momento",
-    zh: "会自己搭建的界面：当 AI 当场设计界面"
+    pt: "Software maleável: quando a tela se molda ao que você precisa",
+    en: "Malleable software: when the screen reshapes itself around what you need",
+    es: "Software maleable: cuando la pantalla se moldea a lo que necesitas",
+    zh: "可塑软件：当界面随你的需要而塑形"
   },
   excerpt: {
-    pt: "Em vez de um painel fixo, a tela surge conforme a necessidade. O que a pesquisa já mostra, como isso é feito com segurança e o preço de uma interface que muda.",
-    en: "Instead of a fixed dashboard, the screen appears as needed. What research already shows, how it is done safely, and the price of an interface that changes.",
-    es: "En lugar de un panel fijo, la pantalla aparece según la necesidad. Lo que la investigación ya muestra, cómo se hace con seguridad y el precio de una interfaz que cambia.",
-    zh: "没有固定的面板，界面随需求出现。研究已经显示了什么、如何安全地实现，以及一个会变化的界面要付出什么代价。"
+    pt: "Em vez de um painel fixo, a tela se molda ao que a pessoa precisa, na hora. O que a pesquisa já mostra, como fazer isso com segurança e o preço de uma interface que muda.",
+    en: "Instead of a fixed dashboard, the screen reshapes itself around what the person needs, on the spot. What research already shows, how to do it safely, and the price of an interface that changes.",
+    es: "En lugar de un panel fijo, la pantalla se moldea a lo que la persona necesita, en el momento. Lo que la investigación ya muestra, cómo hacerlo con seguridad y el precio de una interfaz que cambia.",
+    zh: "没有固定的面板，界面当场按人的需要塑形。研究已经显示了什么、如何安全地实现，以及一个会变化的界面要付出什么代价。"
   },
   body: {
     pt: `<p>Quase todo software que usamos é um conjunto de telas desenhadas antes. Alguém decidiu quais botões existem, em que ordem e onde ficam, e a gente se adapta a elas. Uma ideia que ganhou força em 2025 e 2026 inverte isso: em vez de abrir um painel pronto, você descreve o que precisa e a IA monta a tela naquele momento, para aquela tarefa, e a desmonta depois.</p>
