@@ -3,7 +3,8 @@
     "name": "Disco e cone",
     "file": "logos/disco-cone.svg",
     "year": "",
-    "note": ""
+    "note": "",
+    "mono": true
   },
   {
     "name": "Nuwa",
@@ -35,14 +36,16 @@
   },
   {
     "name": "Roots",
-    "file": "../rota-de-custos/img/roots-favicon.svg",
+    "file": "logos/roots.svg",
     "year": "",
-    "note": "Guia de viagens"
+    "note": "Guia de viagens",
+    "mono": true
   },
   {
     "name": "Norte",
-    "file": "../norte/assets/favicon.svg",
+    "file": "logos/norte.svg",
     "year": "",
-    "note": ""
+    "note": "",
+    "mono": true
   }
 ]
