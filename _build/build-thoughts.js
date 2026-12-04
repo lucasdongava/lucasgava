@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "5"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "6"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -209,7 +209,7 @@ function postPage(p, i) {
         <h1 class="post-title">${multi("span", "", l => esc(p.title[l]))}</h1>
       </div>
       <div class="post-cover"><div class="img art" role="img" aria-label="${esc(p.title.pt)}">${art(p)}</div></div>
-      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${withFig(p.body[l], p, l)}${p.take ? `<blockquote><span>${p.take[l]}</span></blockquote>` : ""}</div>`).join("\n      ")}
+      ${LANGS.map(l => `<div class="post-col prose" data-l="${l}" lang="${HTMLLANG(l)}">${withFig(p.body[l], p, l)}</div>`).join("\n      ")}
       <div class="post-col">
         ${sources}
         <div class="byline"><span class="who">Lucas Gava</span><time class="when" datetime="${p.date}">${multi("span", "", l => esc(fmt(p.date, l)))} &middot; ${multi("span", "", l => esc(p.tag[l]))}</time><button type="button" class="t-copy" id="copy-link" ${copyAttrs}>${multi("span", "", l => esc(UI.copy[l]))}</button></div>
