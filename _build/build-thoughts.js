@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "6"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "8"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -175,7 +175,7 @@ function postPage(p, i) {
   const newer = posts[i - 1], older = posts[i + 1];
   const sources = (p.sources || []).length ? `<details class="t-sources"><summary>${multi("span", "", l => esc(UI.sources[l]))}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul>${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>${s.date ? " (" + esc(s.date) + ")" : ""}</li>`).join("")}</ul></details>` : "";
   const take = p.take ? `<h3>${multi("span", "", l => esc(UI.take[l]))}</h3>${multi("blockquote", "", l => plain(p.take[l]) && esc(plain(p.take[l])))}` : "";
-  const pager = (newer || older) ? `<nav class="t-pager" aria-label="Posts">${older ? `<a href="/thoughts/${older.slug}" rel="prev">${multi("span", "", l => esc(UI.older[l]) + ": " + esc(older.title[l]))}</a>` : "<span></span>"}${newer ? `<a href="/thoughts/${newer.slug}" rel="next">${multi("span", "", l => esc(UI.newer[l]) + ": " + esc(newer.title[l]))}</a>` : ""}</nav>` : "";
+  const pager = (newer || older) ? `<nav class="t-pager" aria-label="Posts">${older ? `<a href="/thoughts/${older.slug}" rel="prev"><span class="pl">${multi("span", "", l => esc(UI.older[l]))}</span><span class="pt">${multi("span", "", l => esc(older.title[l]))}</span></a>` : "<span></span>"}${newer ? `<a href="/thoughts/${newer.slug}" rel="next"><span class="pl">${multi("span", "", l => esc(UI.newer[l]))}</span><span class="pt">${multi("span", "", l => esc(newer.title[l]))}</span></a>` : ""}</nav>` : "";
   const copyAttrs = LANGS.map(l => `data-ok-${l}="${esc(UI.copied[l])}"`).join(" ");
   return `<!DOCTYPE html>
 <html lang="pt-BR">
