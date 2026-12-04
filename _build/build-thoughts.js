@@ -112,7 +112,19 @@ const stackRow = (p, href) => `<li class="stack-item"><a class="stack-row" href=
 
 const svgx = (inner, vb) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner || ""}</svg>`;
 const art = p => svgx(p.art, "0 0 400 400");
-const withFig = (html, p, l) => p.figure ? html.replace("</p>", m => m + `<figure class="fig"><div class="fig-box art">${svgx(p.figure.svg, "0 0 640 230")}</div><figcaption>${esc(p.figure.caption[l])}</figcaption></figure>`) : html;
+const figHtml = (fg, l) => `<figure class="fig"><div class="fig-box art">${svgx(fg.svg, "0 0 640 230")}</div><figcaption>${esc(fg.caption[l])}</figcaption></figure>`;
+const withFig = (html, p, l) => {
+  if (p.figures) { // varias figuras: before = antes de qual <h3> (1 = primeiro)
+    let out = html;
+    [...p.figures].sort((a, b) => b.before - a.before).forEach(fg => {
+      let idx = -1, n = 0, from = 0;
+      while (n < fg.before) { idx = out.indexOf("<h3>", from); if (idx < 0) break; from = idx + 4; n++; }
+      out = idx < 0 ? out + figHtml(fg, l) : out.slice(0, idx) + figHtml(fg, l) + out.slice(idx);
+    });
+    return out;
+  }
+  return p.figure ? html.replace("</p>", m => m + figHtml(p.figure, l)) : html;
+};
 const gi = (p, i) => (p.g != null ? p.g : i) % 7;
 const card = (p, i) => `<a class="bcard" href="/thoughts/${p.slug}"><div class="thumb art" aria-hidden="true">${art(p)}</div><div class="txt"><div class="meta">${multi("span", "", l => esc(fmt(p.date, l)) + " &middot; " + esc(p.tag[l]))}</div><div><h2>${multi("span", "", l => esc(p.title[l]))}</h2><p>${multi("span", "", l => esc(p.excerpt[l]))}</p></div></div></a>`;
 
