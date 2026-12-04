@@ -5,7 +5,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://lucasgava.com";
 const LANGS = ["pt", "en", "es", "zh"];
 const LOCALE = { pt: "pt-BR", en: "en-US", es: "es-ES", zh: "zh-CN" };
-const V = "8"; // trocar a cada publicacao (cache do Cloudflare)
+const V = "11"; // trocar a cada publicacao (cache do Cloudflare)
 
 const posts = JSON.parse(fs.readFileSync(path.join(__dirname, "posts.json"), "utf8"))
   .sort((a, b) => b.date.localeCompare(a.date));

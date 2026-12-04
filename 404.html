@@ -1,21 +1,78 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucas Gava</title>
-<script>
-  // GitHub Pages: /nuwa/support nao existe como arquivo -> abre o app da Nuwa, que resolve a rota
-  (function () {
-    var p = location.pathname;
-    if (p.indexOf("/nuwa/") === 0) {
-      var rest = p.slice(5);
-      location.replace("/nuwa/?p=" + rest + location.hash);
-    } else {
-      location.replace("/");
-    }
-  })();
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>404 - Lucas Gava</title>
+  <script>
+    // GitHub Pages: /nuwa/support nao existe como arquivo -> abre o app da Nuwa, que resolve a rota
+    (function () {
+      var p = location.pathname;
+      if (p.indexOf("/nuwa/") === 0) { location.replace("/nuwa/?p=" + p.slice(5) + location.hash); }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=18">
+  <link rel="stylesheet" href="/thoughts.css?v=11">
+  <link rel="icon" href="/icon.png">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark";var g=localStorage.getItem("lang");if(g){document.documentElement.dataset.lang=g;document.documentElement.lang={pt:"pt-BR",en:"en",es:"es",zh:"zh-CN"}[g]||"pt-BR"}}catch(e){}</script>
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    main.t-main { min-height: 100dvh; height: 100dvh; padding: 0; display: flex; align-items: center; justify-content: center; }
+    main.t-main .layout { gap: 0; align-self: auto; width: 100%; }
+        .nf { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; min-width: 0; }
+        .nf-num { font-size: inherit; line-height: 20px; font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .nf h1 { font-size: inherit; line-height: 24px; font-weight: 400; letter-spacing: 0; color: var(--text-primary); margin: 0; }
+        .nf p { max-width: 380px; margin: 0 auto; color: var(--text-tertiary); line-height: 24px; }
+        .nf-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+        .nf-actions .more-btn { margin-top: 0; }
+  </style>
 </head>
-<body></body>
+<body>
+  <main class="t-main">
+    <div class="layout">
+      <section class="nf">
+        <div class="nf-num" aria-hidden="true">404</div>
+        <div>
+          <h1>
+            <span data-l="pt">esta página não foi encontrada</span>
+            <span data-l="en">this page could not be found</span>
+            <span data-l="es">no se encontró esta página</span>
+            <span data-l="zh">找不到这个页面</span>
+          </h1>
+          <p>
+            <span data-l="pt">o endereço pode ter mudado, ou nunca existiu.</span>
+            <span data-l="en">the address may have changed, or never existed.</span>
+            <span data-l="es">la dirección puede haber cambiado, o nunca existió.</span>
+            <span data-l="zh">这个地址可能已更改，或者从未存在过。</span>
+          </p>
+        </div>
+        <div class="nf-actions">
+          <a class="more-btn" href="/"><span data-l="pt">ir para o início</span><span data-l="en">go to the home page</span><span data-l="es">ir al inicio</span><span data-l="zh">回到首页</span></a>
+          <a class="more-btn" href="/thoughts/"><span data-l="pt">ver os pensamentos</span><span data-l="en">read the thoughts</span><span data-l="es">ver los pensamientos</span><span data-l="zh">阅读想法</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lang-select-wrapper">
+    <select class="lang-select" id="lang-switcher">
+      <option value="pt">português</option>
+      <option value="en">english</option>
+      <option value="es">español</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+  <script>
+    var HL = { pt: "pt-BR", en: "en", es: "es", zh: "zh-CN" };
+    var sw = document.getElementById("lang-switcher");
+    var saved = "pt"; try { saved = localStorage.getItem("lang") || "pt"; } catch (e) {}
+    function apply(l) { document.documentElement.dataset.lang = l; document.documentElement.lang = HL[l] || "pt-BR"; }
+    sw.value = saved; apply(saved);
+    sw.addEventListener("change", function () { try { localStorage.setItem("lang", sw.value); } catch (e) {} apply(sw.value); });
+  </script>
+  <script src="/lang-select.js?v=2"></script>
+  <script src="/theme.js?v=3" defer></script>
+</body>
 </html>

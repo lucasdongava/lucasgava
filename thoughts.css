@@ -137,3 +137,8 @@ main.t-main { padding-bottom: 128px; }
   .t-pager { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
   .t-pager a[rel="prev"], .t-pager a[rel="next"] { grid-column: auto; align-items: flex-start; text-align: left; }
 }
+
+/* botao "Ler mais" que expande a lista na propria home */
+button.more-btn { font: inherit; border: 0; background: none; cursor: pointer; padding: 8px 14px; box-shadow: 0 0 0 1px var(--border-secondary); border-radius: 8px; }
+.stack-extra[hidden] { display: none; }
+.more-btn[hidden] { display: none; }

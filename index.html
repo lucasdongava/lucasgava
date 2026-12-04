@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap">
   <link rel="stylesheet" href="style.css?v=18">
-  <link rel="stylesheet" href="thoughts.css?v=8">
+  <link rel="stylesheet" href="thoughts.css?v=11">
   <link rel="icon" href="icon.png" type="image/x-icon">
   <script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -79,9 +79,10 @@
             <li class="stack-item"><a class="stack-row" href="https://thothdev.com/" target="_blank" rel="noopener"><span class="stack-title">Thoth</span><span class="stack-desc" data-i18n="d_thoth">Plataforma de estudos com as matérias mais difíceis da faculdade explicadas de forma simples e rápida.</span></a></li>
             <li class="stack-item"><a class="stack-row" href="origin/"><span class="stack-title">Origin</span><span class="stack-desc" data-i18n="d_origin">Compare duas zonas de DNS e veja o que falta e o que sobra numa migração de domínio.</span></a></li>
             <li class="stack-item"><a class="stack-row" href="palettes/"><span class="stack-title">Palettes</span><span class="stack-desc" data-i18n="d_palettes">Gera paletas de cores a partir de obras de arte reais, com mais de 2 mil paletas.</span></a></li>
-            <li class="stack-item"><a class="stack-row" href="humantouch/"><span class="stack-title">HumanTouch</span><span class="stack-desc" data-i18n="d_humantouch">Jogo no navegador controlado pelos gestos da sua mão, pela câmera.</span></a></li>
+            <li class="stack-item stack-extra" hidden><a class="stack-row" href="humantouch/"><span class="stack-title">HumanTouch</span><span class="stack-desc" data-i18n="d_humantouch">Jogo no navegador controlado pelos gestos da sua mão, pela câmera.</span></a></li>
           </ul>
         </div>
+        <button class="more-btn" type="button" data-expand aria-expanded="false"><span data-l="pt">Ler mais</span><span data-l="en">Read more</span><span data-l="es">Leer más</span><span data-l="zh">阅读更多</span></button>
       </section>
 
       <section id="experiments" class="section" aria-labelledby="experiments-heading">
@@ -93,11 +94,12 @@
             <li class="stack-item"><a class="stack-row" href="nuwa/"><span class="stack-title">Nuwa</span><span class="stack-desc" data-i18n="d_nuwa">Fulfillment na China para marcas DTC: da ideia ao produto pronto.</span></a></li>
             <li class="stack-item"><a class="stack-row" href="helloo/"><span class="stack-title">Helloo</span><span class="stack-desc" data-i18n="d_helloo">Sistema de telefonia empresarial com agentes de IA.</span></a></li>
             <li class="stack-item"><a class="stack-row" href="islet/"><span class="stack-title">Islet</span><span class="stack-desc" data-i18n="d_islet">Cronômetro com anotações que vive no notch do Mac.</span></a></li>
-            <li class="stack-item"><a class="stack-row" href="ponto-final/"><span class="stack-title">Ponto Final</span><span class="stack-desc" data-i18n="d_pontofinal">Revisão de TCC com IA: um script que devolve um PDF anotado com correções.</span></a></li>
-            <li class="stack-item"><a class="stack-row" href="solen/"><span class="stack-title">Solen</span><span class="stack-desc" data-i18n="d_solen">Bolsa institucional de ativos digitais: execução, custódia e liquidação num só lugar.</span></a></li>
-            <li class="stack-item"><a class="stack-row" href="rota-de-custos/"><span class="stack-title">Roots</span><span class="stack-desc" data-i18n="d_rota">Guia que mostra onde e quando vale mais a pena viajar, com custo por estado e voos a partir da sua cidade.</span></a></li>
+            <li class="stack-item stack-extra" hidden><a class="stack-row" href="ponto-final/"><span class="stack-title">Ponto Final</span><span class="stack-desc" data-i18n="d_pontofinal">Revisão de TCC com IA: um script que devolve um PDF anotado com correções.</span></a></li>
+            <li class="stack-item stack-extra" hidden><a class="stack-row" href="solen/"><span class="stack-title">Solen</span><span class="stack-desc" data-i18n="d_solen">Bolsa institucional de ativos digitais: execução, custódia e liquidação num só lugar.</span></a></li>
+            <li class="stack-item stack-extra" hidden><a class="stack-row" href="rota-de-custos/"><span class="stack-title">Roots</span><span class="stack-desc" data-i18n="d_rota">Guia que mostra onde e quando vale mais a pena viajar, com custo por estado e voos a partir da sua cidade.</span></a></li>
           </ul>
         </div>
+        <button class="more-btn" type="button" data-expand aria-expanded="false"><span data-l="pt">Ler mais</span><span data-l="en">Read more</span><span data-l="es">Leer más</span><span data-l="zh">阅读更多</span></button>
       </section>
 
       <!-- thoughts:start -->
@@ -244,6 +246,23 @@
   </script>
   <script src="lang-select.js?v=2"></script>
   <script src="theme.js?v=3" defer></script>
+  <script>
+    document.querySelectorAll("button[data-expand]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sec = btn.closest("section"), ul = sec.querySelector(".stack-list"), extra = sec.querySelectorAll(".stack-extra");
+        btn.setAttribute("aria-expanded", "true");
+        var h0 = ul.offsetHeight;
+        extra.forEach(function (li) { li.hidden = false; });
+        var h1 = ul.offsetHeight;
+        btn.hidden = true;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !ul.animate) return;
+        ul.style.overflow = "hidden";
+        var a = ul.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 420, easing: "cubic-bezier(.215,.61,.355,1)" });
+        extra.forEach(function (li, i) { li.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60 * i, easing: "cubic-bezier(.215,.61,.355,1)", fill: "backwards" }); });
+        a.onfinish = a.oncancel = function () { ul.style.overflow = ""; };
+      });
+    });
+  </script>
   <script src="stack-hover.js?v=1" defer></script>
 </body>
 
