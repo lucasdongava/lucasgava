@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dropnest - One nest for every order</title>
+<meta name="description" content="Dropnest is a fictional commerce platform for selling with or without stock. A design project by Lucas Gava.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318181b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="fic" style="background:#09090b;color:#d4d4d8;font:13px/1.5 Inter,system-ui,sans-serif;text-align:center;padding:9px 18px">Fictional project designed and developed by <a href="https://lucasgava.com/" target="_blank" rel="noopener" style="color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:3px">Lucas Gava</a></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#"><i></i>Dropnest</a>
+  <nav class="menu"><a href="#how">How it works</a><a href="#dashboard">Dashboard</a><a href="#pricing">Pricing</a><a href="#suppliers">Suppliers</a><a href="#faq">FAQ</a></nav>
+  <div class="nav-cta"><a class="btn btn-d" href="#start">Open an account</a></div>
+  <button class="burger" aria-expanded="false">Menu</button>
+</div></header>
+<main>
+
+<section class="hero"><div class="wrap">
+  <span class="pill">Stock optional</span>
+  <h1>One nest for <span>every order.</span></h1>
+  <p class="sub">List a product, take the sale and follow the parcel from a single screen, whether the box leaves your shelf or a supplier's.</p>
+  <div class="btns"><a class="btn btn-d" href="#start">Open an account</a><a class="btn btn-l" href="#how">See how it works</a></div>
+</div></section>
+
+<section id="how" style="padding-top:24px"><div class="wrap center">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="t1">Supplier stock</button><button role="tab" aria-selected="false" data-t="t2">Your own stock</button></div>
+  <div class="panels">
+  <div class="panel" id="t1">
+    <div><h2>Sell it before you own it</h2><p class="sub">Pick an item from a supplier, set your price and publish. When someone buys, the supplier packs it and sends it in your name.</p></div>
+    <div class="card"><div class="rows"><div><span>Customer orders</span><b>$38.00</b></div><div><span>Supplier cost</span><b>$21.00</b></div><div><span>Parcel sent by</span><b>Supplier</b></div><div><span>Tracking</span><b>Shared with buyer</b></div><div><span>Your margin</span><b>$17.00</b></div></div></div>
+  </div>
+  <div class="panel" id="t2" hidden>
+    <div><h2>Your shelf, less busywork</h2><p class="sub">Add what you already have. Each sale lowers the count everywhere and prepares the paperwork for you to pack.</p></div>
+    <div class="card"><div class="rows"><div><span>Customer orders</span><b>$72.50</b></div><div><span>Stock</span><b>8 to 7</b></div><div><span>Packing slip</span><b>Ready</b></div><div><span>Label</span><b>Printed</b></div><div><span>Channels</span><b>Updated</b></div></div></div>
+  </div>
+  </div>
+  <div class="stats"><div><b>3 min</b><span>to a first listing</span></div><div><b>0</b><span>units to buy up front</span></div><div><b>1</b><span>list for every order</span></div><div><b>30 days</b><span>free to try</span></div></div>
+</div></section>
+
+<section id="dashboard" class="soft"><div class="wrap">
+  <div class="head center"><h2>Everything that sold, in one list</h2><p class="sub">No more switching tabs to find out what needs to leave today.</p></div>
+  <div class="shot"><table class="orders"><caption>Today</caption><thead><tr><th>Order</th><th>Channel</th><th>Buyer</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td>#1041</td><td>Marketplace</td><td>Jordan P.</td><td>$38.00</td><td>Paid</td></tr><tr><td>#1042</td><td>Online store</td><td>Nina K.</td><td>$72.50</td><td>Packed</td></tr><tr><td>#1043</td><td>Social shop</td><td>Theo M.</td><td>$19.90</td><td>Shipped</td></tr><tr><td>#1044</td><td>Marketplace</td><td>Ava R.</td><td>$54.00</td><td>Delivered</td></tr></tbody></table></div>
+  <div class="alerts"><div class="card"><b>Price below cost</b><p>The listing is held until you confirm</p></div><div class="card"><b>Order canceled by buyer</b><p>Label printing is paused for that parcel</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head center"><h2>Quiet help in the background</h2></div>
+  <div class="g3">
+    <article class="tile"><div class="demo"><div class="rows"><div><span>Name</span><b>Canvas tote bag</b></div><div><span>Folder</span><b>Bags</b></div><div><span>Price</span><b>$24.00</b></div></div></div><h3>Listings that fill themselves</h3><p>Start from a photo and a name. Dropnest suggests the rest and you approve it.</p></article>
+    <article class="tile"><div class="demo"><div class="icons"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10h18M10 20v-5h4v5"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v10H10l-5 4V5Z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16-5-5-5-11 0-16Z"/></svg></span></div></div><h3>One catalog, many windows</h3><p>Publish to marketplaces, your online store and social shops together.</p></article>
+    <article class="tile"><div class="demo"><div class="rows"><div><span>Sold</span><b>1 tote</b></div><div><span>In stock</span><b>12 to 11</b></div><div><span>Everywhere</span><b>Updated</b></div></div></div><h3>Counts that agree</h3><p>A sale in one place updates the others, so you do not promise what is gone.</p></article>
+  </div>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="head center"><h2>Pick a size</h2><p class="sub">Illustrative prices for a product that does not exist.</p></div>
+  <div class="g3 plans">
+    <article class="tile"><h3>Seed</h3><p class="price">$0</p><p class="small">For trying an idea</p><ul class="list"><li>Up to 20 listings</li><li>One sales channel</li><li>Supplier catalog</li></ul><a class="btn btn-l" href="#start">Choose Seed</a></article>
+    <article class="tile"><h3>Branch</h3><p class="price">$19</p><p class="small">For a steady side business</p><ul class="list"><li>Up to 500 listings</li><li>Three sales channels</li><li>Listing suggestions</li></ul><a class="btn btn-d" href="#start">Choose Branch</a></article>
+    <article class="tile"><h3>Canopy</h3><p class="price">$59</p><p class="small">For a small team</p><ul class="list"><li>Unlimited listings</li><li>All channels</li><li>Five team seats</li></ul><a class="btn btn-l" href="#start">Choose Canopy</a></article>
+  </div>
+</div></section>
+
+<section id="suppliers" style="padding-top:0"><div class="wrap"><div class="band">
+  <h2>Make things? Let others sell them.</h2>
+  <p class="sub">Add your catalog once. Independent sellers list your products, and you ship each order as it arrives.</p>
+  <a class="btn btn-l" style="color:#18181b" href="#start">Join as a supplier</a>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+  <div class="faq-side"><h2>Questions, <span>answered.</span></h2><p class="sub">The things people usually ask before listing their first product.</p><a class="btn btn-l" href="#how">See how it works</a></div>
+  <div class="faq-list"><details open><summary>Do I need to buy stock first?<i aria-hidden='true'></i></summary><p>No. With the supplier route, an item is bought only after a customer has ordered it.</p></details><details><summary>Can I mix my own products with supplier products?<i aria-hidden='true'></i></summary><p>Yes. Both live in the same catalog and the same order list.</p></details><details><summary>Who sends the parcel?<i aria-hidden='true'></i></summary><p>The supplier for their items, and you for yours.</p></details><details><summary>What happens if a buyer cancels?<i aria-hidden='true'></i></summary><p>The order is paused before a label is printed, and you decide whether to refund or to hold it.</p></details><details><summary>Can I change plans later?<i aria-hidden='true'></i></summary><p>Yes. In this concept you can move up or down at any time, and your listings stay as they are.</p></details><details><summary>Is Dropnest a real service?<i aria-hidden='true'></i></summary><p>No. It is a fictional product created as a design project.</p></details></div>
+</div></section>
+
+<section id="start" class="soft"><div class="wrap center">
+  <h2>Start with one product.</h2>
+  <p class="sub">This is a concept, so there is no sign-up. Have a look at the other projects instead.</p>
+  <div class="btns"><a class="btn btn-d" href="https://lucasgava.com/">More projects</a></div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="logo" href="#"><i></i>Dropnest</a>
+  <p class="small" style="margin-top:12px">Dropnest is a fictional product. Design and code by Lucas Gava.</p>
+</div></footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[data-t]')),box=document.querySelector('.tabs'),ind=document.createElement('i');
+  ind.className='ind';box.appendChild(ind);box.classList.add('has-ind');
+  function move(){var a=box.querySelector('[aria-selected=true]');ind.style.width=a.offsetWidth+'px';ind.style.height=a.offsetHeight+'px';ind.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)'}
+  tabs.forEach(function(b){b.onclick=function(){
+    tabs.forEach(function(o){o.setAttribute('aria-selected',o===b);document.getElementById(o.dataset.t).hidden=o!==b});move();
+    var p=document.getElementById(b.dataset.t);
+    if(p.getAnimations)p.getAnimations({subtree:true}).forEach(function(a){if(a.effect.getTiming().iterations===Infinity)a.currentTime=0});
+  }});
+  move();addEventListener('resize',move);addEventListener('load',move);
+  if(document.fonts)document.fonts.ready.then(move);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.add('ready')})});
+  var n=document.getElementById('nav'),g=n.querySelector('.burger');
+  g.onclick=function(){g.setAttribute('aria-expanded',n.classList.toggle('open'))};
+  n.querySelectorAll('.menu a').forEach(function(a){a.onclick=function(){n.classList.remove('open');g.setAttribute('aria-expanded',false)}});
+})();
+</script>
+<script src="anim.js" defer></script>
+<script src="story.js" defer></script>
+<script src="count.js" defer></script>
+<script src="faq.js" defer></script>
+</body>
+</html>
