@@ -403,3 +403,6 @@ h1,h2,h3,.statement p{text-wrap:balance}
 .hero{background:#f5f5f5;transform-origin:50% 100%;will-change:scale,opacity}
 .photo{display:none}
 .statement{padding-top:clamp(56px,9vh,96px)}
+
+/* botoes com a mesma borda do lucasgava.com */
+.btn,.signin,.ask button,.ask .send,.ask .mic,.ask .photo-btn,.faces em{border-radius:8px}
