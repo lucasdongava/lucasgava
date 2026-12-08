@@ -1,4 +1,4 @@
-/* scroll suave (Lenis, mesmos parametros do Nuwa) */
+/* smooth scroll (Lenis) */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.Lenis) return;
@@ -9,7 +9,7 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
     var id = a.getAttribute('href');
-    var target = id === '#topo' || id === '#top' ? 0 : document.querySelector(id);
+    var target = id === '#top' ? 0 : document.querySelector(id);
     if (target === null) return;
     e.preventDefault();
     lenis.scrollTo(target);
